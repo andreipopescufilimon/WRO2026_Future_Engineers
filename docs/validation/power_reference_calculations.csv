@@ -1,0 +1,12 @@
+parameter,equation,calculated_value,unit,scope,evidence_type,provenance
+openmv_rt1062_idle_w,5 V * 0.100 A,0.5,W,OpenMV published idle,ANALYTICAL_VALIDATION,CALCULATED
+openmv_rt1062_active_w,5 V * 0.130 A,0.65,W,OpenMV published active,ANALYTICAL_VALIDATION,CALCULATED
+vl53l5cx_continuous_4x_w,4 * 0.313 W,1.252,W,ST continuous silicon 3V3/3V3,ANALYTICAL_VALIDATION,CALCULATED
+bmi088_full_operation_w,3.3 V * 0.00515 A,0.016995,W,Bosch full-operation sensor silicon,ANALYTICAL_VALIDATION,CALCULATED
+vision_tof_bmi_specified_subtotal_w,0.650 W + 1.252 W + 0.016995 W,1.918995,W,"Excludes controller, servo, H bridge, color sensor, PCB overhead and conversion losses",ANALYTICAL_VALIDATION,CALCULATED
+motor_no_load_power_6v_w,6 V * 0.150 A,0.9,W,"Pololu typical no load, rated 6 V",ANALYTICAL_VALIDATION,CALCULATED
+motor_max_efficiency_power_6v_w,6 V * 0.420 A,2.52,W,Pololu maximum efficiency at 6 V,ANALYTICAL_VALIDATION,CALCULATED
+motor_extrapolated_stall_power_6v_w,6 V * 1.500 A,9,W,Extrapolated stall point; unsafe to sustain,ANALYTICAL_VALIDATION,CALCULATED
+regulator_rated_capacity_w,5 V * 5 A,25,W,"Regulator output rating, not robot consumption",ANALYTICAL_VALIDATION,CALCULATED
+battery_nominal_energy_wh,7.6 V * 0.300 Ah,2.28,Wh,"GNB nameplate energy, nominal",ANALYTICAL_VALIDATION,CALCULATED
+battery_full_charge_voltage_v,2 * 4.35 V,8.7,V,LiHV 2S charge ceiling,ANALYTICAL_VALIDATION,CALCULATED

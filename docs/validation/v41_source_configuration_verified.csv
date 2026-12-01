@@ -1,0 +1,58 @@
+subsystem,parameter,source_value,source_path,source_revision,evidence_class,evidence_type,provenance
+hardware,Robot revision,V4.1,docs/06-reproducibility.md,V4.1 World Final source snapshot,HARDWARE_DESIGN,SOFTWARE_VALIDATION,SOURCE_METADATA
+hardware,Main controller,Arduino Nano ESP32,docs/06-reproducibility.md,V4.1 World Final source snapshot,HARDWARE_DESIGN,SOFTWARE_VALIDATION,SOURCE_METADATA
+hardware,Camera hardware,OpenMV RT1062,docs/06-reproducibility.md,V4.1 World Final source snapshot,HARDWARE_DESIGN,SOFTWARE_VALIDATION,SOURCE_METADATA
+motor,Motor PWM pin,D7,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+motor,Motor direction pin,D8,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+steering,Servo signal pin,D2,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+encoder,Encoder A pin,D5,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+encoder,Encoder B pin,D4,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+mode,Final select pin,D11,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+mode,Open select pin,D12,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+mode,Start button pin,D10,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+steering,Left servo command,30,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+steering,Center servo command,85,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+steering,Right servo command,140,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+steering,Left parking servo command,30,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+steering,Right parking servo command,140,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+encoder,Calibrated distance mm/count,0.858f,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+encoder,Nominal wheel diameter mm,29.0f,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera_link,Camera-follow watchdog ms,350,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Corner PWM,80,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Finish PWM,80,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+tof,Matrix width and height cells,4,src/HLR_FE_World_Final/tof.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+tof,Nominal ranging frequency Hz,30,src/HLR_FE_World_Final/tof.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+tof,Maximum frame age ms,150UL,src/HLR_FE_World_Final/tof.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+tof,Open trigger below mm,700,src/HLR_FE_World_Final/Open.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+tof,Front 7-bit I2C address,0x30,src/HLR_FE_World_Final/tof.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+tof,Left 7-bit I2C address,0x31,src/HLR_FE_World_Final/tof.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+tof,Right 7-bit I2C address,0x32,src/HLR_FE_World_Final/tof.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+tof,Rear 7-bit I2C address,0x33,src/HLR_FE_World_Final/tof.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Corner zone A,row 2 column 3,src/HLR_FE_World_Final/tof.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Corner zone B,row 3 column 3,src/HLR_FE_World_Final/tof.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Exposure microseconds,40000,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,UART baud,19200,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Camera image size,320x240,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Required turns,12,src/HLR_FE_World_Final/Open.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+final,Parking activation turn,12,src/HLR_FE_World_Final/Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,FOLLOW bottom-Y close threshold px,170,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,PD proportional gain,0.60,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,PD derivative gain,1.20,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Auto gain,False,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Auto white balance,False,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,UART messages,RED / GREEN / S signed value,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Rearm after corner,600 ms and 25 cm,src/HLR_FE_World_Final/Open.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Confirmation frames,3,src/HLR_FE_World_Final/Open.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Maximum paired-zone difference mm,220,src/HLR_FE_World_Final/Open.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Brake threshold mm,1000,src/HLR_FE_World_Final/Open.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+open,Heading gains Kp/Kd,0.028 / 0.080,src/HLR_FE_World_Final/Open.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+final,Heading gains Kp/Kd,0.038 / 0.070,src/HLR_FE_World_Final/Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+final,Cruise PWM,50,src/HLR_FE_World_Final/Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+encoder,Final distance mm/count,0.858f,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Fixed gain dB,24,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,RGB gains dB,60.2 / 61.8 / 68.2,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Height ratio boundaries,1.20 / 2.00,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Horizontal edge margin px,6,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Follow derivative clamp,0.35,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Surprise Rule enabled,True,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+telemetry,HLR_ENABLE_WIFI_TELEMETRY,1,src/HLR_FE_World_Final/Telemetry.ino,V4.1 repository archive,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA

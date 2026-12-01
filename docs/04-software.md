@@ -39,7 +39,7 @@ The eight `.ino` files remain inside one `src/HLR_FE_World_Final/` directory. Ar
 
 ### 1.2 Historical source and the recorded driving demonstration
 
-The team identifies commit [`de34faf039a70443361197de540879f212e3de81`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81) as the software used for the [published Open and Obstacle driving video](https://www.youtube.com/watch?v=bg92ulHXomw). Its Arduino entry point is the older [`src/HLR_FE/HLR_FE.ino`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/blob/de34faf039a70443361197de540879f212e3de81/src/HLR_FE/HLR_FE.ino).
+We identify commit [`de34faf039a70443361197de540879f212e3de81`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81) as the software used for the [published Open and Obstacle driving video](https://www.youtube.com/watch?v=bg92ulHXomw). Its Arduino entry point is the older [`src/HLR_FE/HLR_FE.ino`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/blob/de34faf039a70443361197de540879f212e3de81/src/HLR_FE/HLR_FE.ino).
 
 The current modular implementation under [`src/HLR_FE_World_Final/`](../src/HLR_FE_World_Final/) adds ToF-based Open navigation and rolling parking. The earlier driving demonstration corresponds to the historical source revision above. The current competition source was compiled successfully in [GitHub Actions build #7](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/45399234569/attempts/1) at commit [`728dc45`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/728dc45495136473042b53fa7e8e6e1ccd665093). For the individual demonstrations, see [Open Round](../video/video.md#open-round-open-challenge) and [Final Round](../video/video.md#final-round-obstacle-challenge).
 
@@ -560,7 +560,7 @@ The tracked classification handles incomplete observations as follows:
 | No matching SIGN or FOLLOW for three frames | Clear tracked classification |
 | Height unknown or sides not visible at CLOSE | Continue `S...` requests; no colour fallback with the configured height requirement |
 
-The top-clipping shortcut assumes a 100 mm sign remains visible at the top before RAW CLOSE for the installed camera geometry. It is not a general 3D height reconstruction. The source-level checks in [camera_source_contract.csv](validation/camera_source_contract.csv) exercise the final program's classification and clipping branches. Physical observations are recorded separately in [sign_height_trials.csv](validation/physical/sign_height_trials.csv).
+The top-clipping shortcut assumes a 100 mm sign remains visible at the top before RAW CLOSE for the installed camera geometry. It is not a general 3D height reconstruction. The source-level checks in [camera_source_contract.csv](validation/camera_source_contract.csv) exercise the final program's classification and clipping branches. The [historical sign-ratio observations](validation/physical/sign_height_trials.csv) are separate from the executed function tests. The original camera comments report approximate ratios of 2.05 for a 100 mm sign and 2.92 for a 150 mm sign. With the current 2.00 boundary, a complete bounding box at ratio 2.05 is classified as 150 mm. This is a geometry-dependent failure case, not a confirmed physical accuracy result.
 
 ### 7.4 Camera diagnostic view
 
@@ -617,7 +617,9 @@ A practical integrated check begins with motor and steering direction while whee
 
 ## World Final read-only telemetry
 
-The current World Final sketch includes [`Telemetry.ino`](../src/HLR_FE_World_Final/Telemetry.ino), initialized only for `MODE_FINAL`. The ESP32 hosts its own local access point and five HTTP GET endpoints: `/` serves the dashboard, `/api` returns current JSON fields, and `/history` returns the recorded yaw history when the motor is stopped; `/parking-log.csv` exports side-post measurements and `/color-log.csv` exports floor-color samples. There are no remote actuation or configuration endpoints. The controller retains autonomous decision authority.
+The dashboard is a practice and development tool. Our documented source revision sets `HLR_ENABLE_WIFI_TELEMETRY` to `1`; the competition configuration requires `0`, which calls `WiFi.mode(WIFI_OFF)` and disables dashboard servicing. This distinction applies even when the interface is read-only, under WRO rule 11.10.
+
+The current World Final sketch includes [`Telemetry.ino`](../src/HLR_FE_World_Final/Telemetry.ino), available in both Open and Final modes when enabled at compile time. The ESP32 hosts its own local access point and five HTTP GET endpoints: `/` serves the dashboard, `/api` returns current JSON fields, and `/history` returns the recorded yaw history when the motor is stopped; `/parking-log.csv` exports side-post measurements and `/color-log.csv` exports floor-color samples. There are no remote actuation or configuration endpoints. The controller retains autonomous decision authority.
 
 | Signal group | Meaning |
 |---|---|

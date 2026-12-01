@@ -1,0 +1,9 @@
+metric,value,unit,evidence_type,provenance,source,scope
+valid zones,49,zones,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,physical/tof_diagnostic_frame_633.csv,Single frame 633; not accuracy or long-term reliability
+invalid zones,15,zones,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,physical/tof_diagnostic_frame_633.csv,Single frame 633; not accuracy or long-term reliability
+valid fraction,76.5625,%,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,physical/tof_diagnostic_frame_633.csv,Single frame 633; not accuracy or long-term reliability
+minimum valid range,71,mm,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,physical/tof_diagnostic_frame_633.csv,Single frame 633; not accuracy or long-term reliability
+maximum valid range,2323,mm,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,physical/tof_diagnostic_frame_633.csv,Single frame 633; not accuracy or long-term reliability
+selected-region median,630.0,mm,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,physical/tof_diagnostic_frame_633.csv,Single frame 633; not accuracy or long-term reliability
+selected-region mean,627.5,mm,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,physical/tof_diagnostic_frame_633.csv,Single frame 633; not accuracy or long-term reliability
+selected-region range spread,22,mm,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,physical/tof_diagnostic_frame_633.csv,Single frame 633; not accuracy or long-term reliability

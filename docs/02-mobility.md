@@ -448,3 +448,7 @@ The 30:1 to 50:1 change increases ideal reduction by a factor of **50/30**. Load
 | Loose camera/sensor mounts | Perception and parking drift | Mechanical locking, FOV test and vibration inspection |
 | Battery shifted after reassembly | Different steering balance | Mark and repeat battery placement |
 | Contact between chassis and floor | Sudden deceleration | Physical ground-clearance measurement and field sweep |
+
+## Mechanical evidence records
+
+The [mechanical measurement dataset](validation/physical/mechanical_measurements.csv) consolidates our documented dimensions, mass, static balance and travel observation discussed in this chapter. The [mechanical calculation dataset](validation/mechanical_calculations.csv) records the associated geometry, drivetrain, odometry and parking calculations. Calculated results describe the model and configured encoder scale, rather than additional physical tests.

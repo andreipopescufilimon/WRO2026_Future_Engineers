@@ -487,7 +487,7 @@ The front, left, right and rear VL53L5CX boards face their corresponding field b
 
 ![Sensor-axis layout and CAD dimensions](docs-media/v41-diagram-sensor-axis-layout.svg)
 
-*Figure: CAD envelope and wheelbase with schematic sensor axes. Optical center locations and mounting heights are recorded using the [placement measurement worksheet](validation/physical/sensor_placement.csv). The drawing uses a rear-axle midpoint datum.*
+*Figure: CAD envelope and wheelbase with schematic sensor axes. The [nominal sensor-axis orientations](validation/physical/sensor_placement.csv) describe the intended layout; exact installed optical-center coordinates are not reported in the dataset. The drawing uses a rear-axle midpoint datum.*
 
 Front sensing controls corner approach and braking. The lateral modules provide independent clearance measurements and allow the parking routine to distinguish two side boundaries. Rear ranging supports reverse clearance checks. This arrangement avoids treating a single scalar reading as a complete description of the field.
 
@@ -571,7 +571,7 @@ Keep the robot stationary during the ten-second boot calibration. Rotate the cha
 
 ### 5.3 Camera and color verification
 
-For camera calibration, record images of red and green pillars at representative close, middle and far distances. For each image, capture the detected color, centroid, bounding-box width and height, predicted height, clipping state, effective colour and the UART command sent. Repeat under different lighting conditions and with the camera facing a nearby wall at startup. This checks the startup behavior of the fixed camera settings when the initial field of view is unusual. Record the reference height and actual classification in [sign_height_trials.csv](validation/physical/sign_height_trials.csv).
+For camera calibration, record images of red and green pillars at representative close, middle and far distances. For each image, capture the detected color, centroid, bounding-box width and height, predicted height, clipping state, effective colour and the UART command sent. Repeat under different lighting conditions and with the camera facing a nearby wall at startup. This checks the startup behavior of the fixed camera settings when the initial field of view is unusual. The [historical sign-ratio observations](validation/physical/sign_height_trials.csv) preserve the approximate ratios recorded in the camera source comments and the current classifier's calculated predictions.
 
 #### Camera diagnostic frame
 

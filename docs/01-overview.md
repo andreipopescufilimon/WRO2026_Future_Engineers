@@ -139,7 +139,7 @@ WRO2026_Future_Engineers/
 | Camera firmware | [src/camera.py](../src/camera.py) | Inspect colour detection and height-dependent passing logic |
 | Component tests | [src/tests](../src/tests/) | Verify individual subsystems |
 | Vehicle photographs | [v-photos](../v-photos/) | Inspect the physical build |
-| Team photograph | [t-photos](../t-photos/) | Identify the team |
+| Team photograph | [t-photos](../t-photos/) | Introduce our members |
 | Videos | [video](../video/) | See the robot operating |
 
 ---
@@ -212,3 +212,7 @@ Apart from robotics, I love MTB, video games, and cybersecurity. I’m always in
 Beyond developing our autonomous vehicle, we wanted to contribute something useful to the wider WRO Future Engineers community. We created the **[WRO Future Engineers Randomizer](https://wro-fe-randomizer.hyperlinerobotics.com/)**, a publicly available web tool designed to help teams prepare for the unpredictable conditions of the 2026 competition. The platform generates randomized field configurations, including starting positions, red and green traffic sign placements, based on the competition format. We developed it to make testing more diverse and efficient, allowing teams to challenge their navigation algorithms with different layouts instead of repeatedly practicing on the same field configuration. By making this tool available to other competitors, we hope to help more teams improve their robots, identify weaknesses in their algorithms, and prepare for international competitions.
 
 **Try the tool:** https://wro-fe-randomizer.hyperlinerobotics.com/
+
+## Engineering journal evidence
+
+The [journal index](README.md#engineering-evidence--v41) connects the six technical chapters to the [V4.1 validation datasets](validation/README.md), including recorded dimensional measurements, the captured ranging frame, analytical models and source-level verification. The [published demonstration record](validation/physical/published_demonstrations.csv) identifies the driving and assembly recordings.

@@ -30,11 +30,11 @@ Our documentation covers the physical vehicle, its custom PCB assemblies, the me
 | Evidence | Recorded result | Reference |
 | --- | --- | --- |
 | Mechanical and electrical assembly | The built vehicle and its PCB, drivetrain, steering and sensor placement are documented in photographs and an assembly recording | [Assembly video](https://youtu.be/HSzWATB6nWQ) · [Vehicle photographs](../v-photos/) |
-| Autonomous driving | Our published video documents the physical robot in both Open and Obstacle challenges; the team identifies the filming software as commit `de34faf` | [Driving video](https://www.youtube.com/watch?v=bg92ulHXomw) · [Filming firmware commit `de34faf`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81) |
+| Autonomous driving | Our published video documents the physical robot in both Open and Obstacle challenges; we recorded the filming software as commit `de34faf` | [Driving video](https://www.youtube.com/watch?v=bg92ulHXomw) · [Filming firmware commit `de34faf`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81) |
 | Camera perception | An RT1062 frame captures red and green detections on the actual vision interface | [Captured camera view](docs-media/v41-screenshot-openmv-color-detection.png) |
 | Electronic and mechanical release | The source repository includes STEP models, PCB manufacturing files, the Arduino V4.1 sketch and the RT1062 script | [Mechanical CAD](../3D-models/) · [PCB files](../electrical-schematics/) · [Controller source](../src/HLR_FE_World_Final/) · [Camera source](../src/camera.py) |
 
-**Firmware used during filming:** according to the team, the driving video was recorded with Git commit [`de34faf039a70443361197de540879f212e3de81`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81). The associated Arduino program is [`src/HLR_FE/HLR_FE.ino`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/blob/de34faf039a70443361197de540879f212e3de81/src/HLR_FE/HLR_FE.ino). The newer [`src/HLR_FE_World_Final/`](../src/HLR_FE_World_Final/) firmware is documented separately because its software architecture differs from the filmed version.
+**Firmware used during filming:** we recorded the driving video using Git commit [`de34faf039a70443361197de540879f212e3de81`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81). The associated Arduino program is [`src/HLR_FE/HLR_FE.ino`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/blob/de34faf039a70443361197de540879f212e3de81/src/HLR_FE/HLR_FE.ino). The newer [`src/HLR_FE_World_Final/`](../src/HLR_FE_World_Final/) firmware is documented separately because its software architecture differs from the filmed version.
 
 ---
 
@@ -185,7 +185,7 @@ The published files are manufacturing exports. Any change to the PCB design requ
 
 ##### Option A: Bare PCBs
 
-JLCPCB manufactures empty boards. Components must be purchased and soldered afterward, or assembled by another electronics service. **You do not upload BOM and CPL** for fabrication-only orders. The small BMI088 and VL53L5CX packages may be difficult to solder by hand without appropriate solder paste, microscope and reflow equipment.
+JLCPCB manufactures empty boards. Components must be purchased and soldered afterward, or assembled by another electronics service. Fabrication-only orders **do not require BOM or CPL uploads**. The small BMI088 and VL53L5CX packages may be difficult to solder by hand without appropriate solder paste, microscope and reflow equipment.
 
 ##### Option B: Assembled PCBs (PCBA)
 
@@ -251,9 +251,9 @@ Official JLCPCB references:
 
 The three PCB manufacturing file sets are available in this repository as Gerber, BOM and placement exports.
 
-If you change a footprint, connector, circuit trace, outline or mounting hole in EasyEDA, regenerate **all relevant production files**, including Gerbers and the matching BOM/CPL. Preview the new board and component positions again on JLCPCB.
+If a footprint, connector, circuit trace, outline or mounting hole changes in EasyEDA, regenerate **all relevant production files**, including Gerbers and the matching BOM/CPL. Preview the new board and component positions again on JLCPCB.
 
-For a more complete reproduction package, the team should also publish:
+Additional manufacturing records that would improve reproduction include:
 
 - Editable **EasyEDA PCB and schematic source exports**, explicitly linked to the production release.
 - An actual **PCB stack-up** for each board, including thickness and copper weight.
@@ -454,7 +454,7 @@ After flashing both devices, disconnect programming cables as appropriate for th
 
 ### Connect to the World Final telemetry dashboard
 
-The `src/HLR_FE_World_Final/` firmware integrates a read-only Wi-Fi dashboard in [`Telemetry.ino`](../src/HLR_FE_World_Final/Telemetry.ino). Unlike the historical configuration interface, this dashboard cannot change driving parameters or send motor commands. It starts only in Final mode.
+The `src/HLR_FE_World_Final/` firmware integrates a read-only Wi-Fi dashboard in [`Telemetry.ino`](../src/HLR_FE_World_Final/Telemetry.ino). Unlike the historical configuration interface, this dashboard cannot change driving parameters or send motor commands. When enabled, it starts in both Open and Final modes. The dashboard is used for development and practice. For official rounds, `HLR_ENABLE_WIFI_TELEMETRY` must be set to `0` in `Telemetry.ino` to turn off the Wi-Fi radio. The documented source snapshot has the flag set to `1`. A changed firmware configuration requires a new build and corresponding source manifest.
 
 1. Flash the complete `HLR_FE_World_Final` sketch with its matching hardware and camera code. Select Final mode before boot.
 2. Keep the wheels raised or the robot securely stationary during connection and initial checks. Allow IMU initialization to complete.
@@ -528,14 +528,14 @@ The GitHub history preserves earlier mechanical and software configurations, the
 | Robot version | GitHub commit | Description |
 | --- | --- | --- |
 | **V4** | [View V4 commit](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/7e1b0b5b707511563fd0250af08e68c7288d2966) | National competition configuration, including the original drivetrain, distance sensors and wheel assemblies |
-| **Filmed robot software** | [Filming firmware commit `de34faf`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81) | Team-identified source revision used for the real Open and Obstacle Challenge recording; Arduino entry point `src/HLR_FE/HLR_FE.ino` |
+| **Filmed robot software** | [Filming firmware commit `de34faf`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81) | Source revision recorded for our Open and Obstacle Challenge footage; Arduino entry point `src/HLR_FE/HLR_FE.ino` |
 | **V4.1 development checkpoint** | [View historical commit](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/fee1a8440b3251d7454f14fb1ae3a48e173f498c) | Electronics manufacturing-file update from the V4.1 development period |
 
 The filmed robot used the earlier `src/HLR_FE/` sketch. The later V4.1 source separates the Open and Obstacle Challenge routines in `src/HLR_FE_World_Final/`, reflecting the changes in sensor handling and program structure.
 
 ### Filming firmware and modular revision
 
-The team identifies [`de34faf039a70443361197de540879f212e3de81`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81) as the code revision running in the [real Open and Obstacle Challenge footage](https://www.youtube.com/watch?v=bg92ulHXomw). That snapshot contains `src/HLR_FE/HLR_FE.ino`. Its source, camera program and mechanical/electrical documentation are accessible as a fixed historical Git state.
+We identify [`de34faf039a70443361197de540879f212e3de81`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81) as the code revision running in the [real Open and Obstacle Challenge footage](https://www.youtube.com/watch?v=bg92ulHXomw). That snapshot contains `src/HLR_FE/HLR_FE.ino`. Its source, camera program and mechanical/electrical documentation are accessible as a fixed historical Git state.
 
 The historical source snapshot [`045c57e7388c08f9281642a864de0ba3b099c0df`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/045c57e7388c08f9281642a864de0ba3b099c0df) contains `src/HLR_FE_Separated/`, which moves Open and Final behavior into their respective files and uses the four-matrix ToF interface. The current configuration and calibration references in this chapter come from `src/HLR_FE_World_Final/`. This distinction keeps the historical demonstration and newer implementation individually traceable.
 
@@ -551,6 +551,6 @@ The historical source snapshot [`045c57e7388c08f9281642a864de0ba3b099c0df`](http
 
 ### Reproducing a fixed firmware revision
 
-Build the eight-file sketch and camera program from the same repository revision. The [source manifest](validation/v41_release_manifest.csv) identifies the file hashes and bundled dependency versions. The World Final camera program is the team-supplied 50/100/150 mm implementation in `src/camera.py`, with its SHA-256 in the manifest. In OpenMV IDE, read the installed RT1062 MicroPython firmware version from the connected camera. Record the actual Git commit, installed board package, camera firmware version and compiler outcome in [build_verification.csv](validation/physical/build_verification.csv). The [successful build #7](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/45399234569/attempts/1) provides a downloadable artifact with the compiler log, CLI version and source checksums. The [build ledger](validation/physical/build_verification.csv) records the public success result for the compiled revision. When recording a driving run, use the flashed revision in [challenge_runs.csv](validation/physical/challenge_runs.csv).
+Build the eight-file sketch and camera program from the same repository revision. The [source manifest](validation/v41_release_manifest.csv) identifies the file hashes and bundled dependency versions. The World Final camera program is our 50/100/150 mm implementation in `src/camera.py`, with its SHA-256 in the manifest. In OpenMV IDE, read the installed RT1062 MicroPython firmware version from the connected camera. The [build verification ledger](validation/physical/build_verification.csv) identifies the recorded compiler outcomes and source commits. The exact installed camera firmware and flashed device revision are separate deployment metadata. The [successful build #7](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/45399234569/attempts/1) provides a downloadable artifact with the compiler log, CLI version and source checksums. The [build ledger](validation/physical/build_verification.csv) records the public success result for the compiled revision. The [published demonstration index](validation/physical/published_demonstrations.csv) records the source revision where we documented it; the World Final video links are separate from the CI build record.
 
 The [video index](../video/video.md) provides separate [Open Round](../video/video.md#open-round-open-challenge) and [Final Round (Obstacle Challenge)](../video/video.md#final-round-obstacle-challenge) entries, with the earlier combined recording and assembly video retained separately. [Recorded engineering observations](validation/physical/SUMMARY.md) link the original diagnostic captures.
