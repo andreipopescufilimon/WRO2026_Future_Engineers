@@ -86,7 +86,9 @@ SURPRISE_RULE_ENABLED = True
 #   100 mm: about 2.05
 #   150 mm: about 2.92
 SURPRISE_RATIO_50MM = 1.20
-SURPRISE_RATIO_150MM = 2.00
+# Midpoint of the two historical reference ratios: (2.05 + 2.92) / 2.
+# Analytical threshold revision; field images determine actual accuracy.
+SURPRISE_RATIO_150MM = 2.485
 
 SURPRISE_MIN_BLOB_PIXELS = 45
 SURPRISE_MIN_BLOB_AREA = 45

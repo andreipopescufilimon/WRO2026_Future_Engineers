@@ -5,7 +5,7 @@
 
 // Set 0 for competition (Wi-Fi radio OFF); set 1 to enable the live AP.
 // Network when enabled: HyperLine / HyperLine-FE, http://192.168.4.1
-#define HLR_ENABLE_WIFI_TELEMETRY 1
+#define HLR_ENABLE_WIFI_TELEMETRY 0
 
 // Read-only Wi-Fi telemetry for Open and Final. No commands can change the robot.
 static WebServer telemetryServer(80);
