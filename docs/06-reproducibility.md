@@ -17,7 +17,7 @@ Our [GitHub history](https://github.com/andreipopescufilimon/WRO2026_Future_Engi
 
 ### Successful World Final firmware build
 
-The [World Final build #7](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/45399234569/attempts/1) completed successfully on 24 November 2026 at commit [`728dc45495136473042b53fa7e8e6e1ccd665093`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/728dc45495136473042b53fa7e8e6e1ccd665093). The Nano ESP32 compilation job took 49 s; the entire workflow took 53 s. The build workflow uses the pinned Arduino ESP32 board core, bundled libraries and the final OpenMV source. The [build results](validation/evidence/ci-build-summary.md) and [source manifest](validation/v41_release_manifest.csv) identify this compiled revision.
+The [World Final build #7](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/45399234569/attempts/1) completed successfully on 24 November 2026 at commit [`728dc45495136473042b53fa7e8e6e1ccd665093`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/728dc45495136473042b53fa7e8e6e1ccd665093). The Nano ESP32 compilation job took 49 s; the entire workflow took 53 s. The build workflow uses the pinned Arduino ESP32 board core, bundled libraries and the final OpenMV source. The [build results](validation/evidence/ci-build-summary.md) and [source manifest](validation/v41_release_manifest.csv) identify the historical compiled revision. The revised source hashes in the manifest do not establish successful compilation of the later radio-off configuration.
 
 ### World Final build sequence
 
@@ -454,7 +454,7 @@ After flashing both devices, disconnect programming cables as appropriate for th
 
 ### Connect to the World Final telemetry dashboard
 
-The `src/HLR_FE_World_Final/` firmware integrates a read-only Wi-Fi dashboard in [`Telemetry.ino`](../src/HLR_FE_World_Final/Telemetry.ino). Unlike the historical configuration interface, this dashboard cannot change driving parameters or send motor commands. When enabled, it starts in both Open and Final modes. The dashboard is used for development and practice. For official rounds, `HLR_ENABLE_WIFI_TELEMETRY` must be set to `0` in `Telemetry.ino` to turn off the Wi-Fi radio. The documented source snapshot has the flag set to `1`. A changed firmware configuration requires a new build and corresponding source manifest.
+The `src/HLR_FE_World_Final/` firmware integrates a read-only Wi-Fi dashboard in [`Telemetry.ino`](../src/HLR_FE_World_Final/Telemetry.ino). Unlike the historical configuration interface, this dashboard cannot change driving parameters or send motor commands. When enabled, it starts in both Open and Final modes. The dashboard is used for development and practice. For official rounds, `HLR_ENABLE_WIFI_TELEMETRY` must be set to `0` in `Telemetry.ino` to turn off the Wi-Fi radio. Our revised source snapshot sets the flag to `0` by default. The historical build record predates that change; the source manifest identifies the revised files, and a new compilation is required for this configuration. The dashboard can be enabled for practice only.
 
 1. Flash the complete `HLR_FE_World_Final` sketch with its matching hardware and camera code. Select Final mode before boot.
 2. Keep the wheels raised or the robot securely stationary during connection and initial checks. Allow IMU initialization to complete.

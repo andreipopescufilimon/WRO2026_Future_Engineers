@@ -4,7 +4,7 @@ HyperLine Robotics | WRO 2026 Future Engineers | V4.1 World Final controller and
 
 | Chapter | Topic |
 |---|---|
-| [01 · Overview](01-overview.md) | Team, robot, challenges, evidence and results |
+| [01 · Overview](01-overview.md) | Our project, robot, challenges, evidence and results |
 | [02 · Mobility](02-mobility.md) | Chassis, drivetrain, steering, tires and geometry |
 | [03 · Power and sensors](03-power-sensors.md) | Electrical system, PCB, camera, IMU and validation |
 | [04 · Software](04-software.md) | Control, perception, state machines and challenge strategy |
@@ -41,7 +41,7 @@ The eight `.ino` files remain inside one `src/HLR_FE_World_Final/` directory. Ar
 
 We identify commit [`de34faf039a70443361197de540879f212e3de81`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81) as the software used for the [published Open and Obstacle driving video](https://www.youtube.com/watch?v=bg92ulHXomw). Its Arduino entry point is the older [`src/HLR_FE/HLR_FE.ino`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/blob/de34faf039a70443361197de540879f212e3de81/src/HLR_FE/HLR_FE.ino).
 
-The current modular implementation under [`src/HLR_FE_World_Final/`](../src/HLR_FE_World_Final/) adds ToF-based Open navigation and rolling parking. The earlier driving demonstration corresponds to the historical source revision above. The current competition source was compiled successfully in [GitHub Actions build #7](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/45399234569/attempts/1) at commit [`728dc45`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/728dc45495136473042b53fa7e8e6e1ccd665093). For the individual demonstrations, see [Open Round](../video/video.md#open-round-open-challenge) and [Final Round](../video/video.md#final-round-obstacle-challenge).
+The current modular implementation under [`src/HLR_FE_World_Final/`](../src/HLR_FE_World_Final/) adds ToF-based Open navigation and rolling parking. The earlier driving demonstration corresponds to the historical source revision above. The earlier modular source was compiled successfully in [GitHub Actions build #7](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/45399234569/attempts/1) at commit [`728dc45`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/728dc45495136473042b53fa7e8e6e1ccd665093). That build predates the revised radio-off setting and height threshold. For the individual demonstrations, see [Open Round](../video/video.md#open-round-open-challenge) and [Final Round](../video/video.md#final-round-obstacle-challenge).
 
 ## 2. System architecture and execution flow
 
@@ -542,8 +542,8 @@ The Surprise Rule is enabled in the World Final source (`SURPRISE_RULE_ENABLED =
 | Ratio r | Predicted height | Effective command for red | Effective command for green |
 |---|---:|---|---|
 | 0.60 ≤ r < 1.20 | 50 mm | `GREEN` | `RED` |
-| 1.20 ≤ r < 2.00 | 100 mm | `RED` | `GREEN` |
-| 2.00 ≤ r ≤ 4.00 | 150 mm | `GREEN` | `RED` |
+| 1.20 ≤ r < 2.485 | 100 mm | `RED` | `GREEN` |
+| 2.485 ≤ r ≤ 4.00 | 150 mm | `GREEN` | `RED` |
 
 The effective colour is inverted for 50 and 150 mm signs, and preserved for 100 mm signs. The ordinary passing controller can therefore use the same RED/GREEN protocol for every height. The measured bounding-box ratio is perspective-dependent; diagonal views can increase apparent width and move a sign into another class.
 
@@ -560,7 +560,18 @@ The tracked classification handles incomplete observations as follows:
 | No matching SIGN or FOLLOW for three frames | Clear tracked classification |
 | Height unknown or sides not visible at CLOSE | Continue `S...` requests; no colour fallback with the configured height requirement |
 
-The top-clipping shortcut assumes a 100 mm sign remains visible at the top before RAW CLOSE for the installed camera geometry. It is not a general 3D height reconstruction. The source-level checks in [camera_source_contract.csv](validation/camera_source_contract.csv) exercise the final program's classification and clipping branches. The [historical sign-ratio observations](validation/physical/sign_height_trials.csv) are separate from the executed function tests. The original camera comments report approximate ratios of 2.05 for a 100 mm sign and 2.92 for a 150 mm sign. With the current 2.00 boundary, a complete bounding box at ratio 2.05 is classified as 150 mm. This is a geometry-dependent failure case, not a confirmed physical accuracy result.
+The top-clipping shortcut assumes a 100 mm sign remains visible at the top before RAW CLOSE for our installed camera geometry. It is not a general 3D height reconstruction.
+
+#### Height threshold tuning and regression validation
+
+Our earlier camera source used a 2.00 upper boundary for 100 mm signs. The historical approximate ratios in the source comments are 2.05 for 100 mm and 2.92 for 150 mm. Consequently the earlier classifier mapped the 100 mm reference to 150 mm, inverting the passing command incorrectly. We revised the boundary to the midpoint `(2.05 + 2.92) / 2 = 2.485`, leaving the 1.20 lower boundary, ROI, PD gains, clipping safeguards and close detection unchanged. This creates equal nominal ratio margins of 0.435 to the two reference values. The midpoint is a calculated calibration choice, not a measured distribution of ratios at different angles.
+
+| Historical reference | Ratio | Previous prediction (2.00) | Revised prediction (2.485) |
+|---|---:|---:|---:|
+| 100 mm | 2.05 | 150 mm | 100 mm |
+| 150 mm | 2.92 | 150 mm | 150 mm |
+
+Both historical reference ratios now map to their intended class in the revised source. We recorded 64/64 passing isolated function checks using synthetic inputs for both colours, class boundaries, complete boxes, close locking, side clipping, top clipping, proximity and derivative clamping. The results are in [camera_source_contract.csv](validation/camera_source_contract.csv); the [historical ratio and prediction comparison](validation/physical/sign_height_trials.csv) keeps the original observations distinct from the executed predictions. These checks establish the intended logic, not physical classification accuracy. Perspective, changing illumination and the top-cropping assumption still affect the physical camera response.
 
 ### 7.4 Camera diagnostic view
 
@@ -615,9 +626,15 @@ The software depends on the mechanical setup in [Chapter 02](02-mobility.md), el
 A practical integrated check begins with motor and steering direction while wheels are lifted, followed by gyro startup and known-angle turns, each ToF address and its intended field of view, floor-marker detection, camera UART reception, short encoder movements and finally complete Open/Obstacle runs on a matching field. The individual test sketches and build instructions are linked in [Chapter 06](06-reproducibility.md). 
 
 
+### 9.1 Quantitative software validation and tuning evidence
+
+Our [software validation metrics](validation/software_validation_metrics.csv) bring together the before/after classifier predictions, boundary margins, executed camera-function tests and existing heading-response observations. The saved yaw-history plot covers 48.348 s; estimated target-to-actual trace separations at three documented image positions are 8.0°, 6.4° and 8.0°. Their arithmetic mean is approximately 7.47°. These three screenshot-derived samples illustrate the controller response, rather than a full-run RMSE or a before/after gain experiment. We retain the plot and its measurement scale in [Chapter 03](03-power-sensors.md) and the [power/sensor evidence](validation/power_sensor_evidence.csv).
+
+The published [Open and Obstacle demonstrations](../video/video.md) document autonomous operation. We do not infer lap counts, passing success percentages or parking success rates for the revised firmware from earlier recordings. The combination of historical observations, revised source-function checks and recorded demonstrations distinguishes the behavior of the implemented algorithms from integrated field performance.
+
 ## World Final read-only telemetry
 
-The dashboard is a practice and development tool. Our documented source revision sets `HLR_ENABLE_WIFI_TELEMETRY` to `1`; the competition configuration requires `0`, which calls `WiFi.mode(WIFI_OFF)` and disables dashboard servicing. This distinction applies even when the interface is read-only, under WRO rule 11.10.
+The dashboard is a practice and development tool. Our revised source sets `HLR_ENABLE_WIFI_TELEMETRY` to `0`, which selects `WiFi.mode(WIFI_OFF)` and bypasses dashboard servicing. The earlier practice captures were recorded with the dashboard enabled. The radio-off configuration must be compiled and flashed to the controller for official rounds. This distinction applies even when the interface is read-only, under WRO rule 11.10.
 
 The current World Final sketch includes [`Telemetry.ino`](../src/HLR_FE_World_Final/Telemetry.ino), available in both Open and Final modes when enabled at compile time. The ESP32 hosts its own local access point and five HTTP GET endpoints: `/` serves the dashboard, `/api` returns current JSON fields, and `/history` returns the recorded yaw history when the motor is stopped; `/parking-log.csv` exports side-post measurements and `/color-log.csv` exports floor-color samples. There are no remote actuation or configuration endpoints. The controller retains autonomous decision authority.
 

@@ -1,0 +1,12 @@
+metric,value,unit,evidence_type,provenance
+Historical reference ratios correctly classified (previous boundary),1,of 2,ANALYTICAL_VALIDATION,Historical reference ratios evaluated using previous source function
+Historical reference ratios correctly classified (revised boundary),2,of 2,SOFTWARE_VALIDATION,Historical ratios evaluated using revised source function; not a new physical experiment
+100 mm distance to upper boundary (previous),-0.05,ratio,ANALYTICAL_VALIDATION,2.00 - 2.05
+100 mm distance to upper boundary (revised),0.435,ratio,ANALYTICAL_VALIDATION,2.485 - 2.05
+150 mm distance to lower boundary (revised),0.435,ratio,ANALYTICAL_VALIDATION,2.92 - 2.485
+Camera source-function checks passed,64,checks,SOFTWARE_VALIDATION,camera_source_contract.csv; synthetic inputs
+Camera source-function checks failed,0,checks,SOFTWARE_VALIDATION,camera_source_contract.csv; synthetic inputs
+Yaw history displayed duration,48.348,s,ANALYTICAL_VALIDATION,power_sensor_evidence.csv; derived from saved telemetry plot
+Yaw trace separation at image x=330,8.0,deg,ANALYTICAL_VALIDATION,power_sensor_evidence.csv; approximate from screenshot
+Yaw trace separation at image x=430,6.4,deg,ANALYTICAL_VALIDATION,power_sensor_evidence.csv; approximate from screenshot
+Yaw trace separation at image x=470,8.0,deg,ANALYTICAL_VALIDATION,power_sensor_evidence.csv; approximate from screenshot

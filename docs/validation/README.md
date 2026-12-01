@@ -17,7 +17,7 @@ The `provenance` fields preserve the specific origin of each record. Reference-o
 | Mechanical design | [Reported dimensional and balance measurements](physical/mechanical_measurements.csv) · [Geometry, parking and drivetrain calculations](mechanical_calculations.csv) |
 | Electrical architecture | [Component ratings](power_component_ratings.csv) · [Model inputs](power_model_assumptions.csv) · [Power and runtime scenarios](power_model_scenarios.csv) · [Reference calculations](power_reference_calculations.csv) · [Motor PWM model](motor_pwm_calculations.csv) |
 | Sensor architecture | [Design orientations](physical/sensor_placement.csv) · [Actual ToF matrix](physical/tof_diagnostic_frame_633.csv) · [Derived frame statistics](tof_frame_summary.csv) · [Gyro bias sensitivity](gyro_bias_sensitivity.csv) · [Rail-specific and captured sensor analysis](power_sensor_evidence.csv) · [Executed ToF source checks](tof_source_function_tests.csv) |
-| Camera strategy | [Executed source-function checks](camera_source_contract.csv) · [Historical ratio observations](physical/sign_height_trials.csv) |
+| Camera strategy | [Executed source-function checks](camera_source_contract.csv) · [Historical ratio and prediction comparison](physical/sign_height_trials.csv) · [Software validation metrics](software_validation_metrics.csv) |
 | Physical demonstrations | [Published videos](physical/published_demonstrations.csv) · [Recorded observations](physical/SUMMARY.md) |
 | Reproducibility | [Source configuration](v41_source_configuration_verified.csv) · [Source manifest](v41_release_manifest.csv) · [Recorded compilation](physical/build_verification.csv) · [CI evidence](evidence/ci-build-summary.md) |
 

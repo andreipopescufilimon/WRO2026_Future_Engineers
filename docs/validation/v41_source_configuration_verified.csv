@@ -51,8 +51,8 @@ final,Cruise PWM,50,src/HLR_FE_World_Final/Final.ino,V4.1 World Final source sna
 encoder,Final distance mm/count,0.858f,src/HLR_FE_World_Final/HLR_FE_World_Final.ino,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
 camera,Fixed gain dB,24,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
 camera,RGB gains dB,60.2 / 61.8 / 68.2,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
-camera,Height ratio boundaries,1.20 / 2.00,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+camera,Height ratio boundaries,1.20 / 2.485,src/camera.py,V4.1 revised source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
 camera,Horizontal edge margin px,6,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
 camera,Follow derivative clamp,0.35,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
 camera,Surprise Rule enabled,True,src/camera.py,V4.1 World Final source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
-telemetry,HLR_ENABLE_WIFI_TELEMETRY,1,src/HLR_FE_World_Final/Telemetry.ino,V4.1 repository archive,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
+telemetry,HLR_ENABLE_WIFI_TELEMETRY,0,src/HLR_FE_World_Final/Telemetry.ino,V4.1 revised source snapshot,FIRMWARE_SOURCE,SOFTWARE_VALIDATION,SOURCE_METADATA
