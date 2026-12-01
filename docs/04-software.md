@@ -261,7 +261,7 @@ $$
 \psi_k=\psi_{k-1}+\omega_z^{\mathrm{corrected}}\Delta t.
 $$
 
-The code obtains $\Delta t$ from microsecond timestamps and **does not integrate intervals longer than 50 ms** as if they were fresh gyroscope samples. `gz` is the measured integrated heading, and `current_angle_gyro` is the target heading used by navigation. `recalibrate_gyro_angle()` can reset the integrated heading against a known target.
+The code obtains $\Delta t$ from microsecond timestamps and integrates positive elapsed intervals by the trapezoidal rule, including long gaps, and logs gaps above 120 ms. `gz` is the measured integrated heading, and `current_angle_gyro` is the target heading used by navigation. `recalibrate_gyro_angle()` can reset the integrated heading against a known target.
 
 ### 3.5 PD heading correction and motion primitives
 
@@ -584,7 +584,7 @@ Different sensor faults have different effects. The table below distinguishes an
 | Very close / top-cropped cube | Tracked height lock or geometry-based 150 mm inference; wait when ambiguous | Correct camera angle is essential for the top-clipping assumption |
 | Side-clipped sign | Clear height and suppress passing command | Continue steering until both image views have visible sides |
 | Color or lighting changes | Fixed 40,000 µs exposure, disabled automatic gain and AWB, LAB thresholds, ROI and blob filters | Must be checked against the competition environment; no universal lighting guarantee |
-| Gyro update stalled longer than 50 ms | Reject stale interval during integration | Avoids integrating one old rate over a long blocking period, but cannot reconstruct missed rotation |
+| Gyro update gap above 120 ms | Integrate the interval by trapezoidal approximation and count/log the long gap | Retains elapsed time, but cannot reconstruct the unknown rate trajectory inside the gap |
 | Long blocked movement or failed range target | Some motion helpers contain no explicit timeout | A bad range or encoder input can prevent a routine from completing; verify these before full-speed runs |
 | Camera messages in Open mode | Open still contains color-command handling | Camera `RED/GREEN` can enter avoidance even though normal Open corners come from ToF |
 | Fan/impeller legacy code | `impeller_speed` initialized to zero; physical fan removed | Not part of V4.1 traction, motor control or power budget |

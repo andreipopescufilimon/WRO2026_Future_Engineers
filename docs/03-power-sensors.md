@@ -191,7 +191,9 @@ V4.1 uses a compact custom PCB to integrate the motor driver, distribution paths
 | Electrical schematic | Copper layout (Top) | Copper layout (Inner 1) | Copper layout (Inner 2) | Copper layout (Bottom) | Populated robot chassis |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | <a href="docs-media/v41-pcb-schematic-export.png"><img src="docs-media/v41-pcb-schematic-export.png" width="275" alt="HyperLine EasyEDA schematic drawing"></a> | <a href="docs-media/v41-pcb-layout-top-copper.png"><img src="docs-media/v41-pcb-layout-top-copper.png" width="275" alt="HyperLine main PCB copper routing"></a> | <a href="docs-media/v41-pcb-layout-inner-layer-1.png"><img src="docs-media/v41-pcb-layout-inner-layer-1.png" width="275" alt="inner 1"></a> | <a href="docs-media/v41-pcb-layout-inner-layer-2.png"><img src="docs-media/v41-pcb-layout-inner-layer-2.png" width="275" alt="inner 2"></a> | <a href="docs-media/v41-pcb-layout-bottom-copper.png"><img src="docs-media/v41-pcb-layout-bottom-copper.png" width="275" alt="bottom layer"></a> | <a href="docs-media/v41-photo-assembled-robot-top.png"><img src="docs-media/v41-photo-assembled-robot-top.png" width="275" alt="Real assembled robot electronics top view"></a> |
-| EasyEDA drawing export | Main PCB routing and copper planes on top layer |  Main PCB routing and copper planes on first inner layer |  Main PCB routing and copper planes on second inner layer | Main PCB routing and copper planes on bottom layer | Actual packaging of the motor, battery and electronics |
+| Earlier EasyEDA drawing export (January 2026) | Main PCB routing and copper planes on top layer |  Main PCB routing and copper planes on first inner layer |  Main PCB routing and copper planes on second inner layer | Main PCB routing and copper planes on bottom layer | Actual packaging of the motor, battery and electronics |
+
+The schematic export is dated 22 January 2026 and shows a 78M05 regulator and the earlier connector layout. Our November main-board manufacturing BOM instead lists a five-pin header designated `5V 5A Regulator`, consistent with the documented D24V50F5 module. The older drawing explains the circuit evolution; we use the World Final pin table, November production files and the functional power diagram below for the V4.1 configuration.
 
 #### Functional power distribution
 
@@ -241,7 +243,7 @@ $$
 
 where $\eta_{\mathrm{buck}}$ is the regulator's efficiency at the actual operating point. We cannot simply add the motor's battery-side current to each 5 V device's rail current, because they are measured at different voltages.
 
-For example, a hypothetical 5 V rail current of $I_{5V}=0.85$ A represents $4.25$ W at the output. At an *assumed* 90% efficiency, it would draw $4.72$ W from the pack, or $0.621$ A at 7.6 V. The actual value belongs in the measurement table below.
+For example, a hypothetical 5 V rail current of $I_{5V}=0.85$ A represents $4.25$ W at the output. At an *assumed* 90% efficiency, it would draw $4.72$ W from the pack, or $0.621$ A at 7.6 V. The example illustrates the distinction between output-rail current and battery-side current.
 
 The electrical load of the robot is expressed as:
 
@@ -257,8 +259,8 @@ The battery feeds the D24V50F5, which produces the main 5 V rail. The ToF chip a
 
 | Component | Documented board/module supply | 3.3 V conversion path | Interface voltage / note |
 |---|---|---|---|
-| Four custom VL53L5CX boards | 5 V at the custom-board supply input, as documented in §2.1.8 | Local 3.3 V regulation on each ToF board | VL53L5CX signal and I²C nets must use levels permitted by the actual board design; the precise pull-up/level-shifting topology is defined by the ToF PCB schematic |
-| Custom BMI088 board | BMI088 chip supply requirement: 3.0 to 3.6 V | Exact regulator/source net for the assembled custom IMU board is not identified in the supplied chapter | Sensor communication must remain within the voltage limits of both the BMI088 and Nano ESP32 |
+| Four custom VL53L5CX boards | 5 V at the custom-board supply input, as documented in §2.1.8 | November ToF BOM U2: TLV75533PDBVR, fixed 3.3 V LDO | VL53L5CX signal and I²C nets must use levels permitted by the actual board design; the BOM lists R5/R6 as 2.2 kΩ and R1–R4 as 47 kΩ; the BOM alone does not establish their nets |
+| Custom BMI088 board | BMI088 chip supply requirement: 3.0 to 3.6 V | November IMU BOM U13 is XC6206P302MR-G (3.0 V LDO); connector and pull-up nets require an exact netlist to establish | Sensor communication must remain within the voltage limits of both the BMI088 and Nano ESP32 |
 | TCS34725 floor sensor | 3 to 5 V for the specified Adafruit-style breakout, not necessarily the bare IC | Check the installed breakout circuit for its onboard regulator | The actual SDA/SCL pull-up rail on A6/A7 must be checked against the installed breakout |
 | Arduino Nano ESP32 | Regulated 5 V system feed | Internal board voltage regulation | ESP32 GPIO operates at 3.3 V logic |
 | OpenMV RT1062 | Regulated 5 V system feed | Camera-board internal conversion | UART interface is 3.3 V logic |
@@ -332,6 +334,20 @@ These are ideal energy-only runtime calculations using the nominal battery energ
 
 [Calculated power scenarios (CSV)](validation/power_model_scenarios.csv).
 
+
+#### Rail-by-rail conversion sensitivity
+
+Our first-order 3.639 W load model sums device-side powers. A single effective conversion efficiency is useful for comparing scenarios, but the November ToF BOM identifies a linear 3.3 V regulator (TLV75533PDBVR) on each module. When a module is fed from 5 V, its input power is not equal to its sensor silicon power. Using the datasheet 313 mW continuous-ranging example per sensor and neglecting LDO quiescent current, four modules draw an equivalent 0.3794 A at 3.3 V and approximately 1.897 W from 5 V. The difference, 0.645 W total or 0.161 W per module, is an estimated local conversion loss.
+
+| Quantity | Rail-specific model |
+|---|---:|
+| Regulated 5 V output load | 4.293 W |
+| Equivalent 5 V current | 0.859 A |
+| Nominal 5 A regulator utilization | 17.2% |
+| Pack power at 0.80 A assumed motor current | 10.93 W |
+| Ideal nominal-energy runtime | 12.5 min |
+
+This case assumes 5 V module inputs, 90% buck efficiency and the same moving-average component allowances as the preceding model. For the IMU we retain the 5.15 mA datasheet current as a planning allowance at the 5 V input. The calculation excludes support circuitry, actual servo peaks, temperature derating and battery cutoff. It refines the power path rather than claiming a load test. See the [rail-specific calculation records](validation/power_sensor_evidence.csv).
 
 ### 3.3.2 Configured PWM operating points
 
@@ -420,7 +436,7 @@ The four ToF boards are addressed individually after startup:
 
 The driver holds LPn low for all four sensors before initialization. It then releases them one at a time, communicates at the default address `0x29`, assigns each new address and starts ranging. This prevents two unconfigured devices from answering the same I²C request.
 
-Each sensor is configured to **4 × 4 zones at 30 Hz**. The data age is checked against a **150 ms freshness limit**. Invalid or unavailable measurements return `-1` rather than a fabricated distance. Open generic distance queries use the closest valid central 2 × 2 zone; Final generic queries require both R2C3 and R3C3 and average them.
+Each sensor starts at **4 × 4 zones at 30 Hz**. During Final parking, `tof_enable_fast_parking_side()` attempts 60 Hz on the selected side module; if changing the setting fails it attempts to restore 30 Hz, otherwise marks the unit offline. The data age is checked against a **150 ms freshness limit**. Invalid or unavailable measurements return `-1` rather than a fabricated distance. Open generic distance queries use the closest valid central 2 × 2 zone; Final generic queries require both R2C3 and R3C3 and average them.
 
 <p align="center"><img src="docs-media/v41-diagram-current-tof-zones.svg" width="690" alt="The sixteen zone indices and actual front corner logic"></p>
 <p align="center"><sub>Figure 3.2. Current source-derived 4 × 4 zone diagram and Open decision thresholds. The physical sensor orientation must be checked to confirm the indexed cells correspond to the intended side of the image.</sub></p>
@@ -507,7 +523,7 @@ $$
 \psi(t)=\psi(0)+\int_0^t[\omega_z(\tau)-\hat b_z]\,d\tau
 $$
 
-The discrete implementation uses microsecond timestamps and rejects unusually long update intervals over 50 ms to avoid integrating a stale rate over a blocked loop. This improves integration behavior but means a long blocked interval is not reconstructed retroactively. Drift depends on temperature and bias changes, so repeat the stationary test after warm-up.
+Our current implementation uses microsecond timestamps and trapezoidal integration of the previous and current bias-corrected Z rates. It integrates positive elapsed intervals, including long gaps, and counts and logs intervals greater than 120 ms. It does not reconstruct the unobserved rate within a long gap; the trapezoidal approximation can therefore accumulate error during rapid changes in motion. Startup calibration requires at least 100 finite samples and rejects a stationary-rate standard deviation above 1.2°/s. A stationary-only adaptive bias update (alpha 0.003) is permitted after at least 800 ms of zero commanded drive, unchanged encoder ticks, a corrected rate magnitude below 1.5°/s and a further 100 ms stationary-candidate interval. These checks reduce motion contamination of the bias estimate. The configured 400 Hz gyro ODR is not the measured controller sampling frequency.
 
 ### 4.4 TCS34725 floor-marker sensor
 
@@ -561,6 +577,14 @@ For each sensor, place a flat target at 200, 400, 600 and 1000 mm from its optic
 
 The World Final controller uses the front sensor's R2C3 and R3C3 cells. It accepts a corner when three fresh pairs agree, both distances are below 700 mm and the difference is at most 220 mm. It decelerates through the 1000–700 mm approach band and re-arms after 600 ms and 25 cm of straight travel. See [Open Challenge software](04-software.md#5-open-challenge-front-wall-navigation).
 
+#### Captured spatial separation and software validation
+
+We use the real frame 633 to assess the value of spatial ranging. The eight valid left-column values have a median of 75.0 mm and a span of 6 mm. The four highlighted values have a median of 630.0 mm and a span of 22 mm, separating the two regions by 555.0 mm. The selected region is 4/4 valid while the complete frame is 49/64 valid. This illustrates why we choose relevant zones rather than treating all returns as one wall distance. The observed spread is spatial variation in one frame, not repeated-sample noise or reference-distance accuracy.
+
+The [source-function validation](validation/tof_source_function_tests.csv) exercises the actual published `tof_zone_mm`, `tof_poll_one`, `tof_read_new_pair`, `tof_read_new_zone` and `readDistanceMM` function bodies using a host C++ harness and synthetic sensor/clock inputs. All 21 checks passed, including status 5/9 acceptance, invalid status and non-positive range rejection, 150/151 ms freshness boundary, duplicate-frame rejection, failed-transfer timestamp retention, and Open nearest/Final average behavior. These tests establish deterministic filtering and cache behavior without claiming physical ranging accuracy or actual I²C performance.
+
+The nominal 4×4 frame period at 30 Hz is 33.3 ms, compared with 66.7 ms for 8×8 at 15 Hz; the 60 Hz parking setting would nominally give 16.7 ms. A car moving at an illustrative 0.8 m/s travels 120 mm within the 150 ms freshness limit. This is why the controller uses a 1000–700 mm approach band, requires two agreeing cells and three fresh frames before committing to a corner. The [derived sensor evidence](validation/power_sensor_evidence.csv) records these calculations and their assumptions.
+
 ### 5.2 Gyroscope stability
 
 The gyroscope validation procedure records at least 60 seconds at rest after startup calibration, followed by 12 successive 90° rotations. Compare integrated heading to the known final orientation. Track bias (°/s), final heading error (°), and whether the error grows systematically with time.
@@ -568,6 +592,12 @@ The gyroscope validation procedure records at least 60 seconds at rest after sta
 #### Gyroscope checks
 
 Keep the robot stationary during the ten-second boot calibration. Rotate the chassis in both directions to check the sign of integrated yaw. Repeat with the drivetrain running to inspect vibration effects. The [recorded yaw history](04-software.md#captured-v41-dashboard-and-data-interpretation) shows actual and commanded heading during a driving sequence.
+
+#### Captured heading response
+
+Our [yaw-history screenshot](docs-media/v41-screenshot-telemetry-yaw-history.png) displays 48.348 s of heading history. We read the plotted vertical scale from −499° to −1212° over approximately 447 image pixels in an 832 × 1803 resampling. At three positions where both cyan and orange traces are separately readable (x = 330, 430 and 470), their approximate separations are 8.0°, 6.4°, 8.0°. The traces visually converge near the final target of approximately −990°. These are sparse graph-derived readings with an estimated graphical reading allowance of ±5°; the target is a software command, not an independent angle reference. They demonstrate feedback response and remaining transient error, not absolute IMU accuracy or a complete error distribution. The original time-series samples are needed for reliable RMSE and settling-time calculations.
+
+[Graph-derived and analytical records](validation/power_sensor_evidence.csv) preserve the extraction method alongside the power and distance calculations.
 
 ### 5.3 Camera and color verification
 
@@ -613,7 +643,18 @@ The most directly documented outcomes are the change in physical hardware and th
 | Separate sensor and wiring integration consumes limited chassis space | Revised main PCB, IMU board and ToF boards | PCB design files and the real assembled electronics photograph document the integrated arrangement |
 | Camera processing alone cannot measure the floor marker directly | RT1062 obstacle recognition plus TCS34725 floor sensing | The RT1062 detection screenshot shows color segmentation, and the firmware contains a separate floor-marker sensing path |
 
-### 6.1 V4.1 development records
+### 6.1 Validation of our electrical and sensing decisions
+
+| Decision | Evidence of the resulting behavior | Remaining measurement boundary |
+|---|---|---|
+| Replace scalar PWM ranging with spatial ToF | Frame 633 separates the left-column and highlighted region by 555.0 mm; four selected zones are valid | No matched V4/V4.1 reference-distance series |
+| Reject stale, invalid and duplicated range data | 21 host-executed source checks passed | No measured full-loop or I²C latency distribution |
+| Integrate the IMU with stationary bias screening | Captured heading history shows response to target changes; source confirms calibration gates and adaptive bias update | No independent reference-angle error series |
+| Use a dedicated 5 V buck and local ToF regulation | November production BOM identifies regulator header and ToF LDO; rail-specific model accounts for local losses | No measured peak current, supply dip or thermal series |
+
+Our engineering decisions are supported by the assembled hardware, real diagnostic captures, source-level tests and the analytical power model. These forms of evidence address different questions; none substitutes for a reference-distance, reference-angle or supply-transient measurement.
+
+### 6.2 V4.1 development records
 
 - [Populated structural PCB](docs-media/v41-photo-assembly-populated-chassis-pcb.png) and [assembled vehicle](docs-media/v41-photo-assembled-robot-top.png).
 - [8×8 ToF diagnostic frame](docs-media/v41-screenshot-tof-8x8-diagnostic.png), with actual per-zone range and status values.

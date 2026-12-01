@@ -1,5 +1,5 @@
 csv_path,category,provenance,data_rows,qualification
-DATASET_INDEX.csv,REFERENCE_RECORD,METADATA,18,Index of the curated active dataset files; historical and simulated datasets excluded
+DATASET_INDEX.csv,REFERENCE_RECORD,METADATA,20,Index of the curated active dataset files; historical and simulated datasets excluded
 camera_source_contract.csv,SOFTWARE_VALIDATION,EXECUTED_SOFTWARE_TEST,40,"3: source-level height, edge and state checks; no physical classification accuracy"
 gyro_bias_sensitivity.csv,ANALYTICAL_VALIDATION,CALCULATED,21,"2, 3: gyro residual-bias sensitivity; not physical calibration"
 mechanical_calculations.csv,ANALYTICAL_VALIDATION,CALCULATED,33,"1, 4: geometry, drivetrain trade-offs, static balance and encoder model"
@@ -17,3 +17,5 @@ power_reference_calculations.csv,ANALYTICAL_VALIDATION,CALCULATED,11,2: rated po
 tof_frame_summary.csv,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,8,"2, 3: aggregate of the actual frame"
 v41_release_manifest.csv,SOFTWARE_VALIDATION,CALCULATED_SHA256_AND_SOURCE_METADATA,24,5: nine independently recalculated hashes plus recorded build and dependency information
 v41_source_configuration_verified.csv,SOFTWARE_VALIDATION,SOURCE_METADATA,57,"2, 3, 5: source parameters, not sensor measurements"
+power_sensor_evidence.csv,ANALYTICAL_VALIDATION,CALCULATED_FROM_CAPTURE_AND_MODEL,27,"2: rail-specific power model, ToF spatial statistics, screenshot-derived yaw response and nominal timing"
+tof_source_function_tests.csv,SOFTWARE_VALIDATION,HOST_TEST_UNMODIFIED_SOURCE_FUNCTIONS_MOCK_SENSOR,21,"2, 3: executed production function bodies with synthetic inputs; not physical accuracy"

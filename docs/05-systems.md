@@ -160,7 +160,7 @@ A timed steering command assumes that the same motor, tire and battery condition
 
 We use a custom **BMI088** board, estimate stationary gyro bias at startup and integrate corrected yaw rate. A turn is expressed as a heading target rather than only as a duration. This makes turn completion depend on the observed rotation, although the gyro remains vulnerable to bias drift, vibration and long blocked sensor-read intervals.
 
-The software intentionally discards unusually long gyro integration intervals rather than assuming the previous angular rate remained valid indefinitely. The limitation is that motion during such a gap cannot be reconstructed from gyro samples that were never acquired. The steering linkage's actual geometry and the drivetrain's response still determine whether the commanded heading can be achieved without excessive overshoot.
+Our current software integrates positive elapsed gyro intervals by trapezoidal approximation and counts/logs gaps above 120 ms. This retains elapsed time but cannot reconstruct the rate trajectory inside a gap where samples were not acquired. The steering linkage's actual geometry and the drivetrain's response still determine whether the commanded heading can be achieved without excessive overshoot.
 
 ### D07. Separating vision from real-time vehicle control
 
