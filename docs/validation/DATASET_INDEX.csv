@@ -4,7 +4,7 @@ camera_source_contract.csv,SOFTWARE_VALIDATION,EXECUTED_SOFTWARE_TEST,64,"3: exe
 gyro_bias_sensitivity.csv,ANALYTICAL_VALIDATION,CALCULATED,21,"2, 3: gyro residual-bias sensitivity; not physical calibration"
 mechanical_calculations.csv,ANALYTICAL_VALIDATION,CALCULATED,33,"1, 4: geometry, drivetrain trade-offs, static balance and encoder model"
 motor_pwm_calculations.csv,ANALYTICAL_VALIDATION,CALCULATED,14,"2, 4: PWM design envelope and overvoltage analysis"
-physical/build_verification.csv,SOFTWARE_VALIDATION,RECORDED_CI_BUILD,3,5: three reported compiler runs; no hardware verification
+physical/build_verification.csv,SOFTWARE_VALIDATION,RECORDED_CI_BUILD,4,5: four successful CI runs; latest build #9; no hardware deployment claim
 physical/mechanical_measurements.csv,PHYSICAL_MEASUREMENT,REAL_LIFE_MEASURED_JOURNAL_REPORTED,16,"1, 4: existing dimensional, mass, balance and displacement observations; not newly performed"
 physical/published_demonstrations.csv,REFERENCE_RECORD,PUBLISHED_PHYSICAL_DEMONSTRATION_REFERENCE,5,"3, 4, 5: video index; not a numeric challenge test"
 physical/sensor_placement.csv,ANALYTICAL_VALIDATION,CALCULATED_DESIGN_ORIENTATION,5,"2: field-relative design geometry, not installation metrology"
@@ -15,7 +15,7 @@ power_model_assumptions.csv,ANALYTICAL_VALIDATION,CALCULATED,6,"2: component inp
 power_model_scenarios.csv,ANALYTICAL_VALIDATION,CALCULATED,42,"2: 42 power and runtime scenarios, including voltage and conversion sensitivity"
 power_reference_calculations.csv,ANALYTICAL_VALIDATION,CALCULATED,11,2: rated power and energy calculations
 tof_frame_summary.csv,ANALYTICAL_VALIDATION,CALCULATED_FROM_REAL_LIFE_MEASURED_CAPTURE,8,"2, 3: aggregate of the actual frame"
-v41_release_manifest.csv,SOFTWARE_VALIDATION,CALCULATED_SHA256_AND_SOURCE_METADATA,24,5: recalculated source hashes and historical CI metadata; no new build or deployed firmware claim
+v41_release_manifest.csv,SOFTWARE_VALIDATION,CALCULATED_SHA256_AND_SOURCE_METADATA,24,5: recalculated supplied source hashes and latest public CI metadata; device deployment separate
 v41_source_configuration_verified.csv,SOFTWARE_VALIDATION,SOURCE_METADATA,57,"2, 3, 5: source parameters, not sensor measurements"
 power_sensor_evidence.csv,ANALYTICAL_VALIDATION,CALCULATED_FROM_CAPTURE_AND_MODEL,27,"2: rail-specific power model, ToF spatial statistics, screenshot-derived yaw response and nominal timing"
 tof_source_function_tests.csv,SOFTWARE_VALIDATION,HOST_TEST_UNMODIFIED_SOURCE_FUNCTIONS_MOCK_SENSOR,21,"2, 3: executed production function bodies with synthetic inputs; not physical accuracy"

@@ -24,3 +24,5 @@ The `provenance` fields preserve the specific origin of each record. Reference-o
 Physical measurements are limited to the observations documented in the journal and the captured diagnostic frame. The calculated datasets describe model behavior rather than measured power, sensor accuracy or field performance. Source-function checks exercise isolated logic with synthetic inputs. The published build results and source hashes identify source artifacts, not the firmware installed on a particular physical device.
 
 [Engineering journal](../README.md) · [Media index](../media-index.md)
+
+[World Final pinned source and build #9](evidence/release-v4.1-world-final.md)

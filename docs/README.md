@@ -38,3 +38,5 @@ The quantitative records use three primary evidence classifications:
 The `provenance` fields preserve the specific origin of each record. Reference-only entries such as the dataset index and published video links use `REFERENCE_RECORD`; these are not numerical measurements or executed tests. Mixed datasets retain separate evidence classifications for observed and predicted values.
 
 [Validation datasets](validation/README.md) · [Physical observations](validation/physical/README.md) · [Challenge and assembly videos](../video/video.md)
+
+[World Final pinned source and build #9](validation/evidence/release-v4.1-world-final.md)
