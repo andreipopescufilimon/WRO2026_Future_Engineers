@@ -231,4 +231,14 @@ Beyond developing our autonomous vehicle, we wanted to contribute something usef
 **Try the tool:** https://wro-fe-randomizer.hyperlinerobotics.com/
 
 
-[Successful World Final build #7](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/45399234569/attempts/1) · [Build results](docs/validation/evidence/ci-build-summary.md) · [Media and evidence index](docs/media-index.md) · [Recorded observations](docs/validation/physical/SUMMARY.md) · [World Final source and dependency manifest](docs/validation/v41_release_manifest.csv).
+[Successful World Final build #9](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/46700964214) · [Build results](docs/validation/evidence/ci-build-summary.md) · [Media and evidence index](docs/media-index.md) · [Recorded observations](docs/validation/physical/SUMMARY.md) · [World Final source and dependency manifest](docs/validation/v41_release_manifest.csv).
+
+## Engineering evidence
+
+| WRO criterion | Technical chapter | Supporting evidence |
+|---|---|---|
+| Mobility and mechanical design | [02](docs/02-mobility.md) | [Dimensions and physical observations](docs/validation/physical/mechanical_measurements.csv), [mechanical calculations](docs/validation/mechanical_calculations.csv) |
+| Power and sensor architecture | [03](docs/03-power-sensors.md) | [Power and sensor validation](docs/validation/power_sensor_evidence.csv), [ToF diagnostic capture](docs/validation/physical/tof_diagnostic_frame_633.csv) |
+| Software and obstacle strategy | [04](docs/04-software.md) | [Camera regression checks](docs/validation/camera_source_contract.csv), [software metrics](docs/validation/software_validation_metrics.csv), [demonstrations](video/video.md) |
+| Systems thinking and engineering decisions | [05](docs/05-systems.md) | [Development observations](docs/validation/physical/SUMMARY.md), [dataset index](docs/validation/DATASET_INDEX.csv) |
+| Reproducibility and GitHub quality | [06](docs/06-reproducibility.md) | [Build history](docs/validation/evidence/ci-build-summary.md), [source manifest](docs/validation/v41_release_manifest.csv), [pinned source record](docs/validation/evidence/release-v4.1-world-final.md) |
