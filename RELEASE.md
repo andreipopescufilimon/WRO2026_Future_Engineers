@@ -21,4 +21,4 @@ The [pinned source tree](https://github.com/andreipopescufilimon/WRO2026_Future_
 
 ## Reproduction and validation
 
-[Quick-start reproduction](docs/06-reproducibility.md#quick-start-reproduction) · [Detailed assembly and software guide](docs/06-reproducibility.md#parts-and-manufacturing) · [Recorded physical observations](docs/validation/physical/MEASUREMENTS.md) · [Video demonstrations](video/video.md) · [Engineering evidence](docs/README.md)
+[Quick-start reproduction](REPRODUCE.md) · [Detailed assembly and software guide](docs/06-reproducibility.md) · [Recorded physical observations](docs/validation/physical/MEASUREMENTS.md) · [Video demonstrations](video/video.md) · [Engineering evidence](docs/README.md)
