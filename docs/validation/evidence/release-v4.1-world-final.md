@@ -21,3 +21,7 @@ Our pinned source reference for the revised V4.1 configuration is [`65bc65c088d0
 The successful workflow includes the camera syntax check, source-function regression test and Arduino compilation. The artifact digest identifies the build-evidence archive, not a flashed binary. The local source checksums identify our supplied revised snapshot. We distinguish this pinned source reference from device deployment: the installed RT1062 runtime firmware version and exact flashed controller revision are not recorded in the available deployment evidence.
 
 [Compilation history](ci-build-summary.md) · [Firmware sources](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/tree/65bc65c088d026fb86aa900b05ca7b5926010199/src) · [Camera bench procedure](../../../tools/RT1062_PHYSICAL_TRIAL.md) · [Driving demonstrations](../../../video/video.md)
+
+## Source verification and reproduction
+
+All nine source-file SHA-256 values in our manifest match the documented source snapshot. This check does not substitute for comparing the downloaded CI artifact or establishing the exact device deployment. [Release entry point](../../../RELEASE.md) · [Reproduction guide](../../06-reproducibility.md#quick-start-reproduction) · [Physical measurements](../physical/MEASUREMENTS.md) · [Manufacturing record](manufacturing-record.md).

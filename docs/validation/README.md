@@ -26,3 +26,5 @@ Physical measurements are limited to the observations documented in the journal 
 [Engineering journal](../README.md) · [Media index](../media-index.md)
 
 [World Final pinned source and build #9](evidence/release-v4.1-world-final.md)
+
+[Physical measurement summary](physical/MEASUREMENTS.md) · [Manufacturing record](evidence/manufacturing-record.md) · [Quick-start reproduction](../06-reproducibility.md#quick-start-reproduction)

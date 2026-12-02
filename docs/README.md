@@ -40,3 +40,5 @@ The `provenance` fields preserve the specific origin of each record. Reference-o
 [Validation datasets](validation/README.md) · [Physical observations](validation/physical/README.md) · [Challenge and assembly videos](../video/video.md)
 
 [World Final pinned source and build #9](validation/evidence/release-v4.1-world-final.md)
+
+[Competition source release](../RELEASE.md) · [Quick-start reproduction](06-reproducibility.md#quick-start-reproduction) · [Physical measurements and validation](validation/physical/MEASUREMENTS.md) · [Manufacturing record](validation/evidence/manufacturing-record.md)

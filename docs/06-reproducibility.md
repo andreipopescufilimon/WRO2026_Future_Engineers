@@ -19,10 +19,6 @@ Our [GitHub history](https://github.com/andreipopescufilimon/WRO2026_Future_Engi
 
 Our [World Final build #9](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/46700964214) completed successfully on 1 December 2026 at commit [`65bc65c088d026fb86aa900b05ca7b5926010199`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/65bc65c088d026fb86aa900b05ca7b5926010199). The Nano ESP32 job took 45 s; the workflow took 49 s. We use the pinned board core, bundled libraries and camera source checks. [Build results](validation/evidence/ci-build-summary.md) and the [source manifest](validation/v41_release_manifest.csv) record the compilation and source metadata separately from device installation.
 
-### World Final build sequence
-
-Use the [current mechanical models](../3D-models/), matching [PCB production files](../electrical-schematics/), [World Final controller](../src/HLR_FE_World_Final/) and [camera program](../src/camera.py). Manufacture the parts, assemble the vehicle, install the software, calibrate the sensors and steering, and follow the subsystem checks before running the robot on the field.
-
 ### Evidence from the assembled vehicle
 
 Our documentation covers the physical vehicle, its custom PCB assemblies, the mechanical construction and autonomous-driving demonstrations. The photographs, assembly recording, source code and manufacturing files show the development of the robot from hardware design to operation on the field.
@@ -35,6 +31,60 @@ Our documentation covers the physical vehicle, its custom PCB assemblies, the me
 | Electronic and mechanical release | The source repository includes STEP models, PCB manufacturing files, the Arduino V4.1 sketch and the RT1062 script | [Mechanical CAD](../3D-models/) · [PCB files](../electrical-schematics/) · [Controller source](../src/HLR_FE_World_Final/) · [Camera source](../src/camera.py) |
 
 **Firmware used during filming:** we recorded the driving video using Git commit [`de34faf039a70443361197de540879f212e3de81`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/de34faf039a70443361197de540879f212e3de81). The associated Arduino program is [`src/HLR_FE/HLR_FE.ino`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/blob/de34faf039a70443361197de540879f212e3de81/src/HLR_FE/HLR_FE.ino). The newer [`src/HLR_FE_World_Final/`](../src/HLR_FE_World_Final/) firmware is documented separately because its software architecture differs from the filmed version.
+
+---
+
+## Quick-start reproduction
+
+Our full engineering journal contains the CAD, electronics, control design and test procedures. This guide provides the shortest route from the released source and manufacturing files to a working vehicle.
+
+### 1. Select the matching source and tools
+
+The fixed build reference is [`65bc65c`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/65bc65c088d026fb86aa900b05ca7b5926010199). Our [release record](../RELEASE.md) identifies the hardware and software configuration. For a source-only checkout of this revision:
+
+```bash
+git clone https://github.com/andreipopescufilimon/WRO2026_Future_Engineers.git
+cd WRO2026_Future_Engineers
+git checkout --detach 65bc65c088d026fb86aa900b05ca7b5926010199
+```
+
+### 2. Manufacture and assemble the vehicle
+
+| Resource | Use |
+|---|---|
+| [V4.1 mechanical CAD](../3D-models/) and [drawings](technical-drawings/) | Manufacture mounts, drivetrain, wheel rims and steering parts |
+| [Mechanical design](02-mobility.md) | Check wheelbase, steering, axle and overall dimensions |
+| [PCB fabrication exports](../electrical-schematics/) | Matching November 7 Gerber, BOM and placement files for main PCB, IMU and ToF boards |
+| [Manufacturing configuration](validation/evidence/manufacturing-record.md) | Copper layer counts, captured slicer settings and production record scope |
+| [Parts and assembly](#parts-and-manufacturing) | Parts list, wiring, fabrication and assembly sequence |
+
+Assemble the rear differential and steering linkage, fit the electronics and connect the power and sensor buses using the wiring in [Chapter 03](03-power-sensors.md). Check continuity, polarity, regulator output and mechanical freedom before powering the controller. Our vehicle uses silicone tyres on custom steel rims, a 50:1 geared drive and the V4.1 sensor mounting arrangement.
+
+### 3. Compile the controller
+
+With Arduino CLI installed, use the board core and bundled libraries recorded in the [manifest](validation/v41_release_manifest.csv). From the repository root:
+
+```bash
+arduino-cli core update-index
+arduino-cli core install arduino:esp32@2.0.18-arduino.5
+arduino-cli compile --fqbn arduino:esp32:nano_nora --libraries src/libraries --warnings all --verbose src/HLR_FE_World_Final
+```
+
+The eight Arduino sketch files must remain in the same folder. The [successful build #9](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/46700964214) used this compilation target. Verify the source manifest against the selected checkout and preserve the compiler output. Keep the driving wheels clear of the ground during upload and initial checks.
+
+### 4. Install the camera program
+
+Connect the OpenMV RT1062 in OpenMV IDE, read the runtime firmware version and load [camera.py](../src/camera.py). Save the matching script as the startup program. The camera and controller use a 19,200 baud wired UART with shared ground and 3.3 V logic. Our [camera architecture](04-software.md) documents exposure, colour thresholds, geometry and passing decisions.
+
+### 5. Calibrate and verify
+
+Use the [calibration and setup sequence](#calibration-and-setup) for steering, encoder, ToF, BMI088 and floor colour sensing. The controller calibrates gyro bias during its stationary initialization interval. The OpenMV camera can be tested independently with the [bench procedure](../tools/RT1062_PHYSICAL_TRIAL.md), with motor actuation disabled. The [recorded physical observations](validation/physical/MEASUREMENTS.md) describe our available measurements and their scope.
+
+### 6. Reproduce autonomous operation
+
+Select the challenge mode during permitted preparation time, before the vehicle check. Our source configuration disables Wi-Fi for official runs. Follow the single-power-switch and single-start-button procedure described in the competition rules. The [software chapter](04-software.md) explains direction recognition, lap counting, obstacle passing and parking. [Open and Obstacle demonstrations](../video/video.md) show the autonomous vehicle in operation.
+
+The detailed sections below cover connections, parts and assembly. A compiled source reference is separate from the hardware deployment record.
 
 ---
 
@@ -558,3 +608,7 @@ The [video index](../video/video.md) provides separate [Open Round](../video/vid
 ## Pinned World Final source
 
 The [V4.1 source release record](validation/evidence/release-v4.1-world-final.md) identifies the successful build at [`65bc65c`](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/commit/65bc65c088d026fb86aa900b05ca7b5926010199), the Nano ESP32 core and RT1062 camera configuration. The exact camera runtime firmware version and physically installed controller revision are not established by CI.
+
+## Reproduction entry points and deployment traceability
+
+Our [quick-start guide](#quick-start-reproduction) brings together the fabrication, firmware and calibration sequence. The [manufacturing record](validation/evidence/manufacturing-record.md) identifies the copper layer counts, matching production files and captured printing parameters. The [release summary](../RELEASE.md) links our source reference to build #9 and the local nine-file manifest verification. The [physical measurements summary](validation/physical/MEASUREMENTS.md) and [video ledger](validation/physical/published_demonstrations.csv) separate actual recorded observations from software checks and calculated results. A fixed source release can be reproduced independently of the deployment metadata of a specific physical unit.

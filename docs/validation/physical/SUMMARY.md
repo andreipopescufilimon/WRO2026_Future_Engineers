@@ -36,4 +36,7 @@ The [systems chapter](../../05-systems.md) records design changes and the engine
 
 ## Firmware compilation
 
-The [24 November World Final build results](../evidence/ci-build-summary.md) record successful GitHub Actions compilation of the competition revision `728dc45`. For autonomous recordings, see [Open Round](../../../video/video.md#open-round-open-challenge) and [Final Round](../../../video/video.md#final-round-obstacle-challenge). The [historical sign-ratio observations](sign_height_trials.csv) and [published demonstration index](published_demonstrations.csv) are separate from the executed camera source-function checks. The links document available evidence without assigning unrecorded physical trial results.
+The [World Final build history](../evidence/ci-build-summary.md) records the successful earlier build at `728dc45` and [build #9](https://github.com/andreipopescufilimon/WRO2026_Future_Engineers/actions/runs/46700964214) at `65bc65c` on 1 December 2026. For autonomous recordings, see [Open Round](../../../video/video.md#open-round-open-challenge) and [Final Round](../../../video/video.md#final-round-obstacle-challenge). The [historical sign-ratio observations](sign_height_trials.csv) and [published demonstration index](published_demonstrations.csv) are separate from the executed camera source-function checks. The links document available evidence without assigning unrecorded physical trial results.
+
+
+[Compact physical measurements summary](MEASUREMENTS.md).

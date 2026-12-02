@@ -660,3 +660,7 @@ Our engineering decisions are supported by the assembled hardware, real diagnost
 - [8×8 ToF diagnostic frame](docs-media/v41-screenshot-tof-8x8-diagnostic.png), with actual per-zone range and status values.
 - [Camera detection frame](docs-media/v41-screenshot-openmv-color-detection.png) and [yaw history](docs-media/v41-screenshot-telemetry-yaw-history.png).
 - [PCB manufacturing files](../electrical-schematics/) and [autonomous driving demonstration](https://www.youtube.com/watch?v=bg92ulHXomw).
+
+### Physical evidence and production traceability
+
+The [measurement summary](validation/physical/MEASUREMENTS.md) connects our captured range frame and heading response to the original records. Our [manufacturing record](validation/evidence/manufacturing-record.md) identifies the four-layer main PCB and two-layer IMU and ToF exports, alongside the matching BOM and placement files. We distinguish nominal 4×4 navigation timing and calculated power from measured range accuracy and current consumption.

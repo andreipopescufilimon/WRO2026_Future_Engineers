@@ -12,3 +12,5 @@
 | Compiler outcomes | [Build verification](build_verification.csv) | Recorded CI results, not physical tests |
 
 The [analytical models and software checks](../README.md) are separate from the measured observations. The original photographs, diagnostic captures and video links are indexed in the [media index](../../media-index.md).
+
+[Measurement and validation summary](MEASUREMENTS.md) connects our existing measurements to the controller and camera validation records.
