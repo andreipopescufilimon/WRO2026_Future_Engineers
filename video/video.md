@@ -2,11 +2,11 @@
 
 ## Open Round (Open Challenge)
 
-[Open Challenge recording](https://www.youtube.com/watch?v=65OOCZVhrC8)
+[Open Challenge recording](https://youtu.be/Y7bvKXJp4YY)
 
 ## Final Round (Obstacle Challenge)
 
-[Obstacle Challenge recording](https://www.youtube.com/watch?v=PWxk6zCI5zk)
+[Obstacle Challenge recording](https://youtu.be/FrGA4XPdUKI)
 
 ## Earlier combined demonstration
 
