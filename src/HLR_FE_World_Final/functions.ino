@@ -1,42 +1,56 @@
-// ============================================================================
-// HYPERLINE ROBOTICS | WRO 2026 FUTURE ENGINEERS
-// Shared utilities | TCS34725 register access, camera input and timing
-// ============================================================================
+void tcs_poll_everywhere() {
+  tcs_update_fast();
 
-TwoWire TCSWire(1);
-
-// Write one color-sensor register using the TCS command prefix on its
-// dedicated I2C bus.
-void tcs_write8(uint8_t reg, uint8_t value) {
-  TCSWire.beginTransmission(TCS34725_ADDR);
-  TCSWire.write(TCS_CMD | reg);
-  TCSWire.write(value);
-  TCSWire.endTransmission();
+  if (!tcsExecutingMarker) {
+    tcs_process_marker();
+  }
 }
 
-// Read one register using a repeated-start transaction; return zero when no
-// byte is available.
+bool tcs_is_expected_marker_detected() {
+  // Unknown direction: accept first BLUE or ORANGE
+  if (turn_direction == 0) {
+    return tcsCurrentColor == TCS_BLUE || tcsCurrentColor == TCS_RED;
+  }
+
+  // Direction already known
+  if (turn_direction == -1) {
+    return tcsCurrentColor == TCS_BLUE;
+  }
+
+  if (turn_direction == 1) {
+    return tcsCurrentColor == TCS_RED;
+  }
+
+  return false;
+}
+
+void tcs_write8(uint8_t reg, uint8_t value) {
+  Wire.beginTransmission(TCS34725_ADDR);
+  Wire.write(TCS_CMD | reg);
+  Wire.write(value);
+  Wire.endTransmission();
+}
+
 uint8_t tcs_read8(uint8_t reg) {
-  TCSWire.beginTransmission(TCS34725_ADDR);
-  TCSWire.write(TCS_CMD | reg);
-  TCSWire.endTransmission(false);
+  Wire.beginTransmission(TCS34725_ADDR);
+  Wire.write(TCS_CMD | reg);
+  Wire.endTransmission(false);
 
-  TCSWire.requestFrom((uint8_t)TCS34725_ADDR, (uint8_t)1);
+  Wire.requestFrom(TCS34725_ADDR, (uint8_t)1);
 
-  if (TCSWire.available()) {
-    return TCSWire.read();
+  if (Wire.available()) {
+    return Wire.read();
   }
 
   return 0;
 }
 
-// Configure the separate color-sensor bus and enable rapid RGBC integration.
 void tcs_setup_fast() {
-  // Use a separate I2C bus for the color sensor
-  TCSWire.begin(A6, A7);
+  // Wire is already started by gyro_setup(), but this is safe
+  Wire.begin();
 
-  // I2C clock for TCS34725
-  TCSWire.setClock(400000);
+  // Safe speed for TCS34725 and BMI088 on same I2C bus
+  Wire.setClock(400000);
 
   // Power on
   tcs_write8(TCS_ENABLE, TCS_PON);
@@ -56,14 +70,14 @@ void tcs_setup_fast() {
   tcsReady = true;
 }
 
-// Read a complete eight-byte RGBC sample only when ready; combine low and high
-// bytes into the four channel values.
 bool tcs_read_raw_fast() {
   if (!tcsReady) return false;
-  // Restore the working 1.8 ms color polling limit in FINAL only.
-  if (activeMode == MODE_FINAL && (uint32_t)(micros() - tcsLastReadMicros) < 1800UL) return false;
 
-  // Sensor STATUS indicates when new color data is ready. No software delay gate.
+  // Do not hammer I2C faster than the sensor can update
+  if (micros() - tcsLastReadMicros < 1800) {
+    return false;
+  }
+
   uint8_t status = tcs_read8(TCS_STATUS);
 
   // Bit 0 = valid color data
@@ -71,35 +85,33 @@ bool tcs_read_raw_fast() {
     return false;
   }
 
-  TCSWire.beginTransmission(TCS34725_ADDR);
-  TCSWire.write(TCS_CMD | TCS_AUTO_INC | TCS_CDATAL);
-  TCSWire.endTransmission(false);
+  Wire.beginTransmission(TCS34725_ADDR);
+  Wire.write(TCS_CMD | TCS_AUTO_INC | TCS_CDATAL);
+  Wire.endTransmission(false);
 
-  TCSWire.requestFrom((uint8_t)TCS34725_ADDR, (uint8_t)8);
+  Wire.requestFrom(TCS34725_ADDR, (uint8_t)8);
 
-  if (TCSWire.available() < 8) {
+  if (Wire.available() < 8) {
     return false;
   }
 
-  tcsC = TCSWire.read();
-  tcsC |= TCSWire.read() << 8;
+  tcsC = Wire.read();
+  tcsC |= Wire.read() << 8;
 
-  tcsR = TCSWire.read();
-  tcsR |= TCSWire.read() << 8;
+  tcsR = Wire.read();
+  tcsR |= Wire.read() << 8;
 
-  tcsG = TCSWire.read();
-  tcsG |= TCSWire.read() << 8;
+  tcsG = Wire.read();
+  tcsG |= Wire.read() << 8;
 
-  tcsB = TCSWire.read();
-  tcsB |= TCSWire.read() << 8;
+  tcsB = Wire.read();
+  tcsB |= Wire.read() << 8;
 
   tcsLastReadMicros = micros();
 
   return true;
 }
 
-// Classify floor color using the clear-channel brightness gate and normalized
-// RGB ratios.
 TCSColor tcs_detect_color_fast() {
   if (tcsC < TCS_MIN_CLEAR) {
     return TCS_NONE;
@@ -127,13 +139,7 @@ TCSColor tcs_detect_color_fast() {
   }
 
   // BLUE usually has strongest blue ratio
-  // A blue floor stripe under warm illumination can still have R >= B.
-  // Compare against the strong red bias of the measured white floor
-  // (white: R~443 G~346 B~211), while rejecting normal white.
-  if ((b > 330 && b > r && b > g) ||
-      (activeMode == MODE_OPEN && b >= 285 &&
-       (uint32_t)b * 100 > (uint32_t)r * 82 &&
-       (uint32_t)b * 100 > (uint32_t)g * 88)) {
+  if (b > 330 && b > r && b > g) {
     return TCS_BLUE;
   }
 
@@ -150,7 +156,85 @@ TCSColor tcs_detect_color_fast() {
   return TCS_UNKNOWN;
 }
 
-// Convert the color enumeration to a human-readable diagnostic label.
+void tcs_update_fast() {
+  if (!tcs_read_raw_fast()) {
+    return;
+  }
+
+  TCSColor color = tcs_detect_color_fast();
+  tcsCurrentColor = color;
+
+  if (color == TCS_WHITE) {
+    tcsLastWhiteMs = millis();
+
+    if (millis() - tcsLastMarkerMs > TCS_REARM_WHITE_MS) {
+      tcsMarkerArmed = true;
+    }
+  }
+
+  // Unknown direction: first valid marker is allowed to latch
+  if (turn_direction == 0) {
+    if (color == TCS_BLUE || color == TCS_RED) {
+      tcsLatchedColor = color;
+    }
+  } else if (turn_direction == -1 && color == TCS_BLUE) {
+    tcsLatchedColor = color;
+  } else if (turn_direction == 1 && color == TCS_RED) {
+    tcsLatchedColor = color;
+  }
+}
+
+void tcs_process_marker() {
+  if (cornerPending || cornerViewActive) { tcsLatchedColor = TCS_NONE; return; }
+  if (!tcsMarkerArmed) {
+    tcsLatchedColor = TCS_NONE;
+    return;
+  }
+
+  if (millis() - tcsLastMarkerMs < TCS_MARKER_LOCK_MS) {
+    tcsLatchedColor = TCS_NONE;
+    return;
+  }
+
+  if (tcsLatchedColor == TCS_NONE) {
+    return;
+  }
+
+  // If turn_direction is unknown, first BLUE/ORANGE marker decides it
+  if (turn_direction == 0) {
+    if (tcsLatchedColor == TCS_BLUE) {
+      turn_direction = -1;
+    } 
+    else if (tcsLatchedColor == TCS_RED) {
+      turn_direction = 1;
+    } 
+    else {
+      tcsLatchedColor = TCS_NONE;
+      return;
+    }
+  }
+
+  // After direction is known, reject wrong marker
+  if (turn_direction == -1 && tcsLatchedColor != TCS_BLUE) {
+    tcsLatchedColor = TCS_NONE;
+    return;
+  }
+
+  if (turn_direction == 1 && tcsLatchedColor != TCS_RED) {
+    tcsLatchedColor = TCS_NONE;
+    return;
+  }
+
+  tcsMarkerArmed = false;
+  tcsLastMarkerMs = millis();
+
+  tcsExecutingMarker = true;
+  execute_command("TCS_MARKER");
+  tcsExecutingMarker = false;
+
+  tcsLatchedColor = TCS_NONE;
+}
+
 const char* tcs_color_name(TCSColor color) {
   switch (color) {
     case TCS_WHITE: return "WHITE";
@@ -163,13 +247,91 @@ const char* tcs_color_name(TCSColor color) {
   }
 }
 
-#define AVOIDANCE_ANGLE 50  // how far to pivot around the cube
+// ===========================================================
+// Pololu Pulse Width Distance Sensor
+// 50cm max version
+// OUT pin must go to a DIGITAL pin
+// Returns distance in mm
+// Returns -1 when no object is detected
+// ===========================================================
 
-// Service the camera UART using the mode-specific message handling already
-// defined by the sketch.
+#define POLOLU_SENSOR_TIMEOUT_US 30000UL
+#define POLOLU_NO_DETECT_US 1850
+#define POLOLU_MAX_DISTANCE_MM 500
+
+bool debugDistanceSensors = false;
+
+// Reads one Pololu pulse-width distance sensor
+int readPololuDistanceMM(uint8_t sensorPin) {
+  unsigned long pulse = pulseIn(sensorPin, HIGH, POLOLU_SENSOR_TIMEOUT_US);
+
+  // No pulse received
+  if (pulse == 0) {
+    return -1;
+  }
+
+  // Around 2000 us means no detection
+  if (pulse > POLOLU_NO_DETECT_US) {
+    return -1;
+  }
+
+  // Formula from Pololu:
+  // distance_mm = (pulse_us - 1000) * 3 / 4
+  int distanceMM = (int)((pulse - 1000) * 3 / 4);
+
+  if (distanceMM < 0) distanceMM = 0;
+  if (distanceMM > POLOLU_MAX_DISTANCE_MM) distanceMM = POLOLU_MAX_DISTANCE_MM;
+
+  return distanceMM;
+}
+
+// Use your global pins:
+// LEFT_DIR  = left sensor OUT pin
+// RIGHT_DIR = right sensor OUT pin
+
+int readLeftDistanceMM() {
+  return readPololuDistanceMM(PWM_DIST_LEFT);
+}
+
+int readRightDistanceMM() {
+  return readPololuDistanceMM(PWM_DIST_RIGHT);
+}
+
+
+
+#define POLOLU_300_TIMEOUT_US 35000UL
+#define POLOLU_NO_DETECT_US 1850
+
+
+
+float readFrontDistanceMM() {
+  unsigned long pulse = pulseIn(PWM_DIST_FRONT, HIGH, POLOLU_300_TIMEOUT_US);
+
+  if (pulse < 1000) {
+    return -1;
+  }
+
+  if (pulse > POLOLU_NO_DETECT_US) {
+    return -1;
+  }
+
+  // Pololu 300cm version:
+  // distance_mm = (pulse_us - 1000) * 4
+  float distanceMM = ((long)pulse - 1000L) * 4.0f;
+
+  if (distanceMM < 0) distanceMM = 0;
+
+  return distanceMM;
+}
+
+
+
+
+#define AVOIDANCE_ANGLE 50  // how far to pivot around the cube
+int delayTurns = (RUN_MODE == 0) ? 1000 : 1500;      // 1500 - Cubes ; 700 - Open
+
 void flush_messages() {
-  if (activeMode == MODE_OPEN) { if (turn_direction == 0) open_color_poll(); }
-  else if (activeMode == MODE_FINAL) final_color_poll();
+  tcs_poll_everywhere();
   while (Serial0.available() > 0) {
     char receivedChar = Serial0.read();
     if (receivedChar == '\n') {
@@ -182,19 +344,118 @@ void flush_messages() {
 
 
 // -----------------------------------------------------------
+//                Pololu Distance Sensor
+// -----------------------------------------------------------
+
+// ======= Pololu PWM Distance Sensor Settings =======
+float readDistanceMM(DistanceDir dir) {
+  int pin;
+  switch (dir) {
+    case FRONT_DIR: pin = PWM_DIST_FRONT; break;  // 300 cm
+    case BACK_DIR: pin = PWM_DIST_BACK; break;    // 130 cm
+    case LEFT_DIR: pin = PWM_DIST_LEFT; break;    // 50 cm
+    case RIGHT_DIR: pin = PWM_DIST_RIGHT; break;  // 50 cm
+    default: return -1;
+  }
+
+  pinMode(pin, INPUT);  // if your sensor is open-drain, use INPUT_PULLUP
+
+  // Re-sync so we start at the beginning of the next cycle.
+  pulseInLong(pin, LOW, 100000);                     // wait up to 100 ms for LOW
+  unsigned long t = pulseInLong(pin, HIGH, 100000);  // measure HIGH width
+
+  if (t == 0) return -1;    // timeout = no reading
+  if (t > 1850) return -1;  // Pololu “no detect” window
+
+  float mm;
+  if (dir == FRONT_DIR) mm = (t - 1000) * 4.0f;      // 300 cm
+  else if (dir == BACK_DIR) mm = (t - 1000) * 2.0f;  // 130 cm
+  else mm = (t - 1000) * 0.75f;                      // 50 cm (left/right)
+
+  if (mm < 0) mm = 0;
+  return mm;
+}
+
+
+void debug_distance_infinite(DistanceDir dir) {
+  while (true) {
+    float d_mm = readDistanceMM(dir);
+
+    if (dir == FRONT_DIR) {
+      Serial.print("Front distance: ");
+    } else if (dir == BACK_DIR) {
+      Serial.print("Back distance: ");
+    } else {
+      Serial.print("Other distance: ");
+    }
+
+    if (d_mm < 0) {
+      Serial.println("No reading");
+    } else {
+      Serial.print(d_mm);
+      Serial.println(" mm");
+    }
+  }
+}
+
+// -----------------------------------------------------------
 //                Cube Following / Avoidance Functions
 // -----------------------------------------------------------
-// Apply the legacy cube-passing maneuver for the requested side.
+void inner_guard_begin() {
+  inner_guard_active = (turn_direction != 0 && cube_last == turn_direction);
+  inner_guard_side = turn_direction;
+  inner_guard_edges = encoder_total_edges;
+  inner_guard_x = 0;
+  inner_guard_heading = current_angle_gyro;
+  inner_guard_prev_yaw = gz;
+}
+
+void inner_guard_update() {
+  if (!inner_guard_active) return;
+  uint32_t edges = encoder_total_edges;
+  uint32_t delta = edges - inner_guard_edges;
+  inner_guard_edges = edges;
+  double angle = ((inner_guard_prev_yaw + gz) * 0.5 - inner_guard_heading) * DEG_TO_RAD;
+  inner_guard_prev_yaw = gz;
+  // All original cube avoidance movements are forward.
+  inner_guard_x += inner_guard_side * delta * MM_PER_TICK * sin(angle);
+}
+
+bool inner_guard_should_align() {
+  if (!inner_guard_active || currentState != AFTER_CUBE) return false;
+  double inward = inner_guard_side * (gz - inner_guard_heading);
+  if (inward <= 0) return false;
+  double theta = min(inward, 90.0) * DEG_TO_RAD;
+  double projected = inner_guard_x + INNER_GUARD_RADIUS_MM * (1.0 - cos(theta));
+  return projected >= -INNER_GUARD_MARGIN_MM;
+}
+
+void inner_guard_resume_pid() {
+  inner_guard_active = false;
+  currentState = PID;
+  double error = current_angle_gyro - gz;
+  pid_error = error * kp;
+  pid_last_error = pid_error;
+  steer(pid_error);
+  move(robot_speed);
+}
+
 void pass_cube(char cube_direction) {
+  // Sample D9 once at entry; reverse the requested cube side if HIGH.
+  if (digitalRead(DIGITAL_DIST_SENSOR) == HIGH || digitalRead(DIGITAL_DIST_SENSOR2) == HIGH) {
+    cube_direction = (cube_direction == 'R') ? 'L' : 'R';
+  }
+
   double angle_addition = (cube_direction == 'R') ? 0 : 0;
 
   read_gyro_data();
   // translate 'R' → +1, 'L' → -1
   cube_last = (cube_direction == 'R') ? 1 : -1;
 
+  inner_guard_begin();
   double start_angle = gz;
   move_until_angle(robot_speed, start_angle - cube_last * (AVOIDANCE_ANGLE + angle_addition));
-  move_cm_gyro(13, robot_speed, start_angle - cube_last * (AVOIDANCE_ANGLE + angle_addition));
+  move_cm_gyro(CUBE_CLEARANCE_CM, robot_speed, start_angle - cube_last * (AVOIDANCE_ANGLE + angle_addition));
 
   last_cube_time = millis();
   currentState = AFTER_CUBE;
@@ -204,20 +465,18 @@ void pass_cube(char cube_direction) {
 // -----------------------------------------------------------
 //                           Functions
 // -----------------------------------------------------------
-// Wait for the requested interval using the existing cooperative delay loop.
 void custom_delay(long long delay_time) {
   long long start_time = millis();
   while (millis() - start_time < delay_time) {
+    read_gyro_data();
     flush_messages();
   }
 }
 
-// Linearly map a floating-point value between two numeric ranges.
 double map_double(double x, double in_min, double in_max, double out_min, double out_max) {
   return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
 }
 
-// Flash the selected status LED for the requested duration.
 void blink_led(int led_pin, int time) {
   digitalWrite(led_pin, HIGH);
   custom_delay(time);
@@ -231,12 +490,142 @@ void blink_led(int led_pin, int time) {
   custom_delay(time);
 }
 
+void execute_command(String cmd) {
+  cmd.trim();
+  cmd.toUpperCase();
 
-// Print the color-sensor diagnostics for inspection and threshold tuning.
-void print_tcs_debug() {
-  Serial.print("TCS C="); Serial.print(tcsC);
-  Serial.print(" R="); Serial.print(tcsR);
-  Serial.print(" G="); Serial.print(tcsG);
-  Serial.print(" B="); Serial.print(tcsB);
-  Serial.print(" COLOR="); Serial.println(tcs_color_name(tcsCurrentColor));
+  //––– 1) Special “S…” steering override for RUN_MODE=1 –––––––––––––––
+  if (cmd.startsWith("S") && RUN_MODE == 1) {
+    cornerViewActive = false; // camera immediately takes over viewing corner
+    desiredSteering = cmd.substring(1).toFloat();
+    inner_guard_active = false;
+    currentState = FOLLOW_CUBE;
+
+    float val = desiredSteering;
+    follow_cube_angle = val;
+    last_follow_cube = millis();
+
+    if (debug) {
+      Serial.print("FOLLOW_CUBE angle → ");
+      Serial.print(follow_cube_angle);
+      Serial.print("      Steer-override → ");
+      Serial.println(desiredSteering);
+    }
+    return;
+  }
+
+  //––– 2) Map color words to single-char code, set turn_direction on first BLUE/ORANGE –––
+  char c = cmd.charAt(0);
+  if (cmd.indexOf("RED") != -1) {
+    c = 'R';
+  } else if (cmd.indexOf("GREEN") != -1) {
+    c = 'G';
+  }
+
+  //––– 3) BLACK-line detection → 90° turn in PID––––––––––––––
+  if (cmd == "TCS_MARKER" && tcs_is_expected_marker_detected()) {
+    if (millis() - lastTurnTime > delayTurns) {
+      turn_count++;
+      if (debug) Serial.println("Received 'BLACK' command. Turning 90°...");
+      if (turn_count == 13 && RUN_MODE == 1) {
+        move(0);
+        steeringServo.write(STEERING_CENTER);
+        custom_delay(200);
+        currentState = PARK;
+        current_angle_gyro = turn_direction * 1080.0;
+        parking_advance_15cm(current_angle_gyro);
+
+        kp = 0.087;
+        kd = 0.130;
+
+        if (turn_direction == -1) {
+          parking_turn_precise(current_angle_gyro + 90);
+          current_angle_gyro = current_angle_gyro + 90;
+          move_to_front_distance(370.0f, PARK_ALIGN_BAND_MM, PARK_APPROACH_PWM, current_angle_gyro, false);
+          move_until_angle_no_flush(PARK_MANEUVER_TURN_PWM, (current_angle_gyro) + 92);
+
+          current_angle_gyro = current_angle_gyro + 92;
+          move_cm_gyro(5, 46, current_angle_gyro);
+          move_straight_until_distance('L', 37, 175, false, false);
+          move_cm_gyro(10, 33, current_angle_gyro);
+          move_straight_until_distance('L', 30, 175, false, true);
+          move_cm_gyro(6, 29, current_angle_gyro);
+
+          move_until_angle_max_no_flush(-PARK_MANEUVER_REVERSE_PWM, (current_angle_gyro) + 75);
+          move_until_angle_max_no_flush(-PARK_MANEUVER_FINAL_PWM, (current_angle_gyro) + 4);
+          move_until_angle_max_no_flush(PARK_MANEUVER_FINAL_PWM, (current_angle_gyro));
+        } else {
+          parking_turn_precise(current_angle_gyro - 90);
+          current_angle_gyro = current_angle_gyro - 90;
+          move_to_front_distance(355.0f, PARK_ALIGN_BAND_MM, PARK_APPROACH_PWM, current_angle_gyro, false);
+          move_until_angle_no_flush(PARK_MANEUVER_TURN_PWM, (current_angle_gyro)-91.5);
+
+          current_angle_gyro = current_angle_gyro - 91.5;
+          move_cm_gyro(5, 50, current_angle_gyro);
+          move_straight_until_distance('R', 32, 175, false, false);
+          move_cm_gyro(10, 33, current_angle_gyro);
+          move_straight_until_distance('R', 30, 175, false, true);
+          move_cm_gyro(6, 29, current_angle_gyro);
+
+          move_until_angle_max_no_flush(-PARK_MANEUVER_REVERSE_PWM, (current_angle_gyro)-75);
+          move_until_angle_max_no_flush(-PARK_MANEUVER_FINAL_PWM, (current_angle_gyro)-4);
+          move_until_angle_max_no_flush(PARK_MANEUVER_FINAL_PWM, (current_angle_gyro));
+        }
+
+        move_straight_on_gyro_no_flush(robot_speed, 80);
+        steeringServo.write(STEERING_CENTER);
+        move(0);
+        telemetry_finished();
+        currentState = STOP;
+        move(0);
+        delay(1200000);
+      } else {
+        const double oldHeading = current_angle_gyro;
+        const double nextHeading = oldHeading + turn_direction * 90.0;
+        // A live camera follow/avoid state retains priority over the corner approach.
+        // Expired camera follow must not bypass the front-distance approach.
+        if (currentState == FOLLOW_CUBE && millis() - last_follow_cube > FOLLOW_CUBE_DEAD_TIME)
+          currentState = PID;
+        if (currentState == AFTER_CUBE) {
+          begin_corner_view(oldHeading, nextHeading);
+        } else if (currentState != FOLLOW_CUBE) {
+          // Keep the old heading until the front distance reaches 650 mm.
+          cornerPending = true;
+          cornerPendingHeading = nextHeading;
+          if (currentState == PID) service_pending_corner();
+        } else {
+          current_angle_gyro = nextHeading;
+        }
+
+      }
+
+      //move_until_angle_max(robot_speed, current_angle_gyro - 10);
+      //move_straight_on_gyro(-robot_speed, 1100);
+
+      delayTurns = (RUN_MODE == 0) ? 1000 : 1500;  // 700 - Open ; 1500 - Cubes
+      lastTurnTime = millis();
+      lastLineDetectedTime = 0;
+    }
+  }
+
+
+  //––– 4) Cube-avoidance: see a cube up close (R/G) –––––––––––––––––––––
+  if ((c == 'R' || c == 'G')) {
+    cornerViewActive = false;
+    // R means avoid left, G avoid right
+    cube_avoid_direction = (c == 'R' ? 'L' : 'R');
+    currentState = AVOID_CUBE;
+    last_cube_time = millis();
+    if (debug) {
+      Serial.print("AVOID_CUBE dir → ");
+      Serial.println(cube_avoid_direction);
+    }
+    return;
+  }
+
+  //––– 5) All other incoming commands (P, O, L, etc.)—stay in your current state or ignore –––
+  if (debugcam) {
+    Serial.print("Ignored cmd → ");
+    Serial.println(cmd);
+  }
 }
