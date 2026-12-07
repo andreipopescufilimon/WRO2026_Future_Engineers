@@ -217,8 +217,8 @@ Apart from robotics, I love MTB, video games, and cybersecurity. I’m always in
 
 | Demonstration | Link |
 |---|---|
-| Open Round | [Open Round (Open Challenge)](https://www.youtube.com/watch?v=65OOCZVhrC8) |
-| Final Round | [Final Round (Obstacle Challenge)](https://www.youtube.com/watch?v=PWxk6zCI5zk) |
+| Open Round | [Open Round (Open Challenge)](https://youtu.be/Y7bvKXJp4YY) |
+| Final Round | [Final Round (Obstacle Challenge)](https://youtu.be/FrGA4XPdUKI) |
 | Earlier combined recording | [Open and Obstacle driving](https://www.youtube.com/watch?v=bg92ulHXomw) |
 | Assembly demonstration | [Watch the assembly](https://youtu.be/HSzWATB6nWQ) |
 
