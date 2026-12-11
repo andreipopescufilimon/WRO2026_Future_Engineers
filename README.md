@@ -1,5 +1,28 @@
 # HyperLine Robotics Team - WRO2026 Future Engineers
 
+## 🏆 WRO 2026 World Final | 5th Place Worldwide
+
+We are proud to announce that HyperLine Robotics achieved **5th place worldwide** at the **World Robot Olympiad 2026 World Final in San Juan, Puerto Rico**, representing Romania in the Future Engineers category.
+
+Our autonomous vehicle achieved a **perfect score in all 5 out of 5 competition rounds**, across both the Open Challenge and the Obstacle Challenge, demonstrating the reliability, precision and consistency of our mechanical design, electronics and autonomous navigation algorithms.
+
+<img width="843" height="43" alt="image" src="https://github.com/user-attachments/assets/b8126dad-d7fc-4ad4-9881-5ba98938a4f6" />
+
+| Achievement | Result |
+|---|---|
+| World Final Ranking | **5th Worldwide** |
+| Perfect Score Rounds | **5/5 (100%)** |
+| Open Challenge | **Full Score** |
+| Obstacle Challenge | **Full Score** |
+| Country Represented | 🇷🇴 Romania |
+| Robot Version | V4.1 |
+
+This achievement represents the result of the 2026 work of engineering, development, testing and continuous improvements. From designing our custom PCBs and mechanical components to developing our autonomous navigation software, every subsystem contributed to the performance achieved at the World Final.
+
+We would like to thank our partners, supporters and everyone who contributed to this journey.
+
+---
+
 ### 🔗 Links
 
 <p align="left">
